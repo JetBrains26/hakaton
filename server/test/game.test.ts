@@ -348,7 +348,7 @@ describe('runda', () => {
 // ───────────────────────── Rokovi i greške ─────────────────────────
 
 describe('rokovi i greške', () => {
-  it('istek roka za odgovor (5 s) računa se kao greška → novo pitanje sa novim rokom', () => {
+  it('istek roka za odgovor (ANSWER_MS) računa se kao greška → novo pitanje sa novim rokom', () => {
     const { game, clock, log, ids, state } = setup({ players: 2 });
     game.start();
     clock.advance(GAME_RULES.ANSWER_MS - 1);
@@ -359,10 +359,12 @@ describe('rokovi i greške', () => {
     expect(state()).toMatchObject({ holderId: ids[0], holderStep: 'answering', wrongStreak: 1, stepEndsAt: clock.now() + GAME_RULES.ANSWER_MS });
   });
 
-  it('dve greške zaredom → igrač ispada, fitilj gori dalje, krompirić posle pauze ide nasumičnom živom', () => {
+  it('MAX_WRONG grešaka zaredom → igrač ispada, fitilj gori dalje, krompirić posle pauze ide nasumičnom živom', () => {
     const { game, clock, log, ids, answerWrong, state } = setup({ players: 3 });
     game.start();
-    answerWrong();
+    for (let i = 1; i < GAME_RULES.MAX_WRONG; i++) answerWrong();
+    expect(log.wrongOut).toEqual([]); // jedna greška manje — još je u igri
+    expect(state().wrongStreak).toBe(GAME_RULES.MAX_WRONG - 1);
     expect(answerWrong()).toEqual({ ok: true, correct: false });
     expect(log.wrongOut).toEqual([ids[0]]);
     expect(state()).toMatchObject({ phase: 'playing', holderId: null, holderStep: null, stepEndsAt: null });
@@ -376,16 +378,25 @@ describe('rokovi i greške', () => {
     expect(s).toMatchObject({ holderStep: 'answering', wrongStreak: 0, round: 1 });
   });
 
-  it('greška pa istek roka takođe izbacuje', () => {
+  it('greške pa istek roka takođe izbacuju (istek se broji kao greška)', () => {
     const { game, clock, log, ids, answerWrong } = setup({ players: 3 });
     game.start();
-    answerWrong();
+    for (let i = 1; i < GAME_RULES.MAX_WRONG; i++) answerWrong();
     clock.advance(GAME_RULES.ANSWER_MS);
-    expect(log.missed.map((m) => m.reason)).toEqual(['wrong', 'timeout']);
+    expect(log.missed.map((m) => m.reason)).toEqual([...Array(GAME_RULES.MAX_WRONG - 1).fill('wrong'), 'timeout']);
     expect(log.wrongOut).toEqual([ids[0]]);
   });
 
-  it('tačan odgovor resetuje brojač grešaka, a svaki novi krompirić daje nova 2 pokušaja', () => {
+  it('samo istekli rokovi (igrač ne odgovara) izbacuju posle MAX_WRONG × ANSWER_MS', () => {
+    const { game, clock, log, ids } = setup({ players: 3, timings: { FUSE_MIN_MS: 1e9, FUSE_MAX_MS: 1e9 } });
+    game.start();
+    clock.advance(GAME_RULES.MAX_WRONG * GAME_RULES.ANSWER_MS - 1);
+    expect(log.wrongOut).toEqual([]);
+    clock.advance(1);
+    expect(log.wrongOut).toEqual([ids[0]]);
+  });
+
+  it('tačan odgovor resetuje brojač grešaka, a svaki novi krompirić daje pun broj pokušaja', () => {
     const { game, log, ids, answerWrong, answerCorrectly, state } = setup({ players: 2 });
     game.start();
     answerWrong();
@@ -425,8 +436,7 @@ describe('rokovi i greške', () => {
   it('ako posle ispadanja zbog grešaka ostane jedan igrač — kraj igre, bez zaostalih tajmera', () => {
     const { game, clock, ids, answerWrong, state } = setup({ players: 2 });
     game.start();
-    answerWrong();
-    answerWrong();
+    for (let i = 0; i < GAME_RULES.MAX_WRONG; i++) answerWrong();
     const s = state();
     expect(s.phase).toBe('finished');
     expect(s.winner!.playerId).toBe(ids[1]);
@@ -477,16 +487,17 @@ describe('fitilj i vrućina', () => {
   });
 
   it('ako fitilj izgori dok je krompirić "u vazduhu", sledeći holder dobija bar ANSWER_MS', () => {
-    const fuse = 6_000;
+    // Fitilj izgori 1 s posle ispadanja — dok krompirić još "leti" (PASS_AFTER_ELIMINATION_MS > 1 s).
+    const fuse = GAME_RULES.ANSWER_MS + 1_000;
     const { game, clock, log, ids, answerWrong, state } = setup({
       players: 3,
       timings: { FUSE_MIN_MS: fuse, FUSE_MAX_MS: fuse, THROW_MS: 1e9 },
     });
     game.start();
-    answerWrong();
-    clock.advance(GAME_RULES.ANSWER_MS); // druga greška (istek) → ids[0] ispada u t=5000
+    for (let i = 1; i < GAME_RULES.MAX_WRONG; i++) answerWrong();
+    clock.advance(GAME_RULES.ANSWER_MS); // poslednja greška (istek) → ids[0] ispada u t=ANSWER_MS
     expect(log.wrongOut).toEqual([ids[0]]);
-    clock.advance(fuse - GAME_RULES.ANSWER_MS); // t=6000: fitilj izgoreo, niko ne drži
+    clock.advance(fuse - GAME_RULES.ANSWER_MS); // fitilj izgoreo, niko ne drži
     expect(log.exploded).toEqual([]);
     clock.advance(GAME_RULES.PASS_AFTER_ELIMINATION_MS); // krompirić dobija neko
     const holder = state().holderId!;

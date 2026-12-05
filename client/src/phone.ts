@@ -569,7 +569,8 @@ socket.on('player:missed', ({ reason, wrongStreak }) => {
   vibrate(250);
   const left = GAME_RULES.MAX_WRONG - wrongStreak;
   const what = reason === 'timeout' ? "Time's up!" : 'Wrong!';
-  feedback = left > 0 ? `${what} Last chance, one more mistake and you're out.` : what;
+  feedback =
+    left > 1 ? `${what} ${left} tries left.` : left === 1 ? `${what} Last chance, one more mistake and you're out.` : what;
   $('qbox').animate([{ translate: '-8px 0' }, { translate: '8px 0' }, { translate: '0 0' }], { duration: 300 });
   setHint();
 });

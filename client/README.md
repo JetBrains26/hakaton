@@ -87,7 +87,7 @@ Server šalje **celo stanje** (`game:state`) posle svake promene. Ti samo prikaz
 | `player:question` | samo telefon koji drži krompirić | pitanje + 4 dugmeta (i posle greške — uvek drugo pitanje) |
 | `player:missed` | samo holder | „Wrong!” / „Time's up!” (`reason`), `wrongStreak` |
 | `game:thrown` | svi | animacija leta (`fromId` → `toId`); `auto: true` = server bacio jer holder nije stigao |
-| `game:eliminated` | svi | eksplozija (`reason: 'boom'`) ili ispadanje zbog 2 greške (`reason: 'wrong'`) |
+| `game:eliminated` | svi | eksplozija (`reason: 'boom'`) ili ispadanje zbog 3 greške zaredom (`reason: 'wrong'`) |
 | `player:removed` | izbačen telefon | obriši token, nazad na prijavu |
 
 Akcije (sve vraćaju `{ ok: true, ... }` ili `{ ok: false, error }`):
@@ -104,7 +104,7 @@ Akcije (sve vraćaju `{ ok: true, ... }` ili `{ ok: false, error }`):
 ### Važne stvari
 - **Kome se baca:** koristi `state.validTargets` — server je već izračunao (živi, povezani). Ostale posivi. Ne računaj sam.
 - **Nema tajmera za eksploziju** — fitilj je skriven. Prikazuj `heat` (0 miran … 3 kritičan) i `cracking` (poslednja sekunda).
-- **Rok za korak** (5 s odgovor / 3 s bacanje) je tanka traka. Server i telefon nemaju isti sat:
+- **Rok za korak** (9 s odgovor / 3 s bacanje) je tanka traka. Server i telefon nemaju isti sat:
   ```ts
   const offset = state.serverNow - Date.now();                    // pri svakom game:state
   const msLeft = state.stepEndsAt! - (Date.now() + offset);       // ukupno: state.stepMs

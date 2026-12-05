@@ -22,7 +22,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { io, type Socket } from 'socket.io-client';
-import type { ClientToServerEvents, PublicGameState, QuestionDTO, ServerToClientEvents } from '../shared/events.js';
+import { GAME_RULES, type ClientToServerEvents, type PublicGameState, type QuestionDTO, type ServerToClientEvents } from '../shared/events.js';
 
 type ClientSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -122,7 +122,7 @@ class Bot {
     this.timer = setTimeout(async () => {
       const res = await this.socket.emitWithAck('player:answer', { questionId: q.id, choice });
       if (res.ok) log(this.name, res.correct ? `✔ tačno: ${q.text}` : `✘ pogrešno: ${q.text}`);
-    }, rand(1200, 4600)); // rok je 5 s (GAME_RULES.ANSWER_MS); spori botovi (--speed < 1) ponekad zakasne
+    }, rand(1200, 4600)); // rok je GAME_RULES.ANSWER_MS (9 s); spori botovi (--speed < 1) ponekad zakasne
   }
 
   private onState(st: PublicGameState): void {
@@ -167,7 +167,7 @@ function runHost(): ClientSocket {
 
   host.on('connect_error', (e) => log('HOST', `❌ ${e.message === 'UNAUTHORIZED' ? 'pogrešan HOST_KEY' : e.message}`));
   host.on('game:eliminated', ({ playerId, round, reason }) =>
-    log('HOST', `${reason === 'boom' ? '💥' : '✘✘'} runda ${round}: ispao ${names.get(playerId) ?? playerId} (${reason === 'boom' ? 'eksplozija' : 'dve greške'})`),
+    log('HOST', `${reason === 'boom' ? '💥' : '✘'.repeat(GAME_RULES.MAX_WRONG)} runda ${round}: ispao ${names.get(playerId) ?? playerId} (${reason === 'boom' ? 'eksplozija' : `${GAME_RULES.MAX_WRONG} greške`})`),
   );
   host.on('game:thrown', ({ fromId, toId, auto }) => {
     if (auto) log('HOST', `⏱ ${names.get(fromId) ?? fromId} nije bacio na vreme → ${names.get(toId) ?? toId}`);

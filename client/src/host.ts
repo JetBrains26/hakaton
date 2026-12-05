@@ -91,9 +91,11 @@ function render(): void {
   $('holder-step').textContent = !holder
     ? ''
     : S.holderStep === 'answering'
-      ? S.wrongStreak > 0
+      ? S.wrongStreak >= GAME_RULES.MAX_WRONG - 1
         ? 'answering… last chance!'
-        : 'answering…'
+        : S.wrongStreak > 0
+          ? `answering… ${GAME_RULES.MAX_WRONG - S.wrongStreak} tries left`
+          : 'answering…'
       : 'aiming a throw…';
   const key = `${S.stepEndsAt ?? ''}`;
   if (key !== stepKey) {

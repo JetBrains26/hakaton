@@ -23,9 +23,9 @@ export const GAME_RULES = {
   /** Koliko pre eksplozije krompirić počinje da puca (`cracking`). */
   CRACK_MS: 1_000,
   /** Rok za odgovor na pitanje; istek se računa kao pogrešan odgovor. */
-  ANSWER_MS: 5_000,
+  ANSWER_MS: 9_000,
   /** Pogrešnih odgovora zaredom (po krompiriću) posle kojih igrač ispada. */
-  MAX_WRONG: 2,
+  MAX_WRONG: 3,
   /** Rok za bacanje posle tačnog odgovora; istek → server baca nasumičnoj validnoj meti. */
   THROW_MS: 3_000,
   /** Posle ispadanja zbog grešaka fitilj gori dalje, a krompirić posle ove pauze dobija nasumičan živ igrač. */

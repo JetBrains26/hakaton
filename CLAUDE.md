@@ -11,9 +11,9 @@ Kad fitilj izgori, ko ga drži — ispada. Poslednji preostali dobija nagradu.
   Umesto tajmera, krompirić pokazuje koliko je vruć: `heat` 0–3 (pragovi ~40/70/88 % fitilja, ±6 %), a poslednju sekundu `cracking`.
   Kad fitilj izgori, holder ispada (`game:eliminated`, reason `boom`).
 - Na početku runde krompirić dobija **nasumičan** živ igrač.
-- Pitanje ima **4 ponuđena odgovora**, rok za odgovor je **5 s** (istek = pogrešan odgovor).
+- Pitanje ima **4 ponuđena odgovora**, rok za odgovor je **9 s** (istek = pogrešan odgovor).
   Pogrešan odgovor → **odmah novo, drugačije pitanje** (fitilj gori dalje); pitanja se u partiji ne ponavljaju dok ima novih.
-- **2 greške zaredom** (sa istim krompirićem) → igrač ispada (reason `wrong`). Tačan odgovor i svaki novi krompirić resetuju brojač.
+- **3 greške zaredom** (sa istim krompirićem) → igrač ispada (reason `wrong`). Tačan odgovor i svaki novi krompirić resetuju brojač.
   Fitilj gori dalje, a krompirić posle 1,2 s dobija nasumičan živ igrač.
 - Posle tačnog odgovora holder ima **3 s da baci — bilo kome živom**, uključujući i onoga od koga je dobio.
   Ako ne baci, server baca nasumičnoj validnoj meti (`game:thrown` sa `auto: true`).
