@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free # na dan događaja prebaciti na starter (ne uspava se)
     region: frankfurt
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: npm ci --include=dev && npm run build && npm run build:client
     startCommand: npm start
     healthCheckPath: /health
     envVars:
