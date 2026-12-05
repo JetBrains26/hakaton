@@ -25,7 +25,6 @@ code { color: var(--orange); }
 
 .potato.big { width: 200px; }
 .lobby-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.join-url { font: 800 clamp(22px, 3vw, 40px) var(--mono); margin: 0; overflow-wrap: anywhere; }
 .join-qr-frame { margin-top: 16px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px #0005; }
 #join-qr { display: block; width: 184px; height: 184px; }
 .qr-instruction { margin: 8px 0 0; }

@@ -63,7 +63,6 @@ function render(): void {
   $('round').textContent = S.round > 0 ? `ROUND ${S.round}` : '';
 
   if (S.phase === 'lobby') {
-    $('join-url').textContent = location.host;
     renderJoinQr();
     $('lobby-count').textContent = `${S.players.length}/${GAME_RULES.MAX_PLAYERS}`;
     const list = $('lobby-list');
