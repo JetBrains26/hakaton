@@ -1,42 +1,626 @@
 [
   {
     "id": "q001",
-    "ide": "Svi JetBrains IDE",
-    "text": "Koja prečica otvara Search Everywhere?",
-    "choices": ["Double Shift", "Ctrl+E", "Alt+Enter", "Ctrl+B"],
+    "ide": "Python",
+    "text": "Šta ispisuje `print(len(\"hello\"))`?",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "greška"
+    ],
     "answer": 0,
     "difficulty": 1
   },
   {
     "id": "q002",
-    "ide": "Svi JetBrains IDE",
-    "text": "Koja prečica prikazuje Context Actions (quick-fix)?",
-    "choices": ["Ctrl+Space", "Alt+Enter", "Shift+F6", "Ctrl+Alt+L"],
-    "answer": 1,
+    "ide": "Python",
+    "text": "Kojom ključnom rečju se definiše funkcija?",
+    "choices": [
+      "func",
+      "function",
+      "def",
+      "fn"
+    ],
+    "answer": 2,
     "difficulty": 1
   },
   {
     "id": "q003",
-    "ide": "Svi JetBrains IDE",
-    "text": "Koja prečica pokreće Rename refaktorisanje?",
-    "choices": ["F2", "Ctrl+R", "Shift+F6", "Alt+F7"],
-    "answer": 2,
-    "difficulty": 1
-  },
-  {
-    "id": "q004",
-    "ide": "Svi JetBrains IDE (Windows/Linux)",
-    "text": "Koja prečica formatira kod (Reformat Code)?",
-    "choices": ["Ctrl+Shift+F", "Ctrl+Alt+L", "Alt+Shift+F", "Ctrl+Alt+O"],
+    "ide": "Python",
+    "text": "Koliko je `7 // 2`?",
+    "choices": [
+      "3.5",
+      "3",
+      "4",
+      "1"
+    ],
     "answer": 1,
     "difficulty": 2
   },
   {
+    "id": "q004",
+    "ide": "Python",
+    "text": "Koji tip podataka je nepromenljiv (immutable)?",
+    "choices": [
+      "list",
+      "dict",
+      "set",
+      "tuple"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
     "id": "q005",
-    "ide": "Svi JetBrains IDE (Windows/Linux)",
-    "text": "Koja prečica otvara listu nedavnih fajlova (Recent Files)?",
-    "choices": ["Ctrl+Tab", "Ctrl+Shift+N", "Ctrl+E", "Alt+1"],
+    "ide": "Python",
+    "text": "Kog tipa je `[1, 2, 3]`?",
+    "choices": [
+      "tuple",
+      "set",
+      "list",
+      "dict"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": "q006",
+    "ide": "Python",
+    "text": "Šta vraća `\"abc\"[-1]`?",
+    "choices": [
+      "\"c\"",
+      "\"a\"",
+      "\"b\"",
+      "greška"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": "q007",
+    "ide": "Python",
+    "text": "Čime se u Pythonu označava blok koda?",
+    "choices": [
+      "vitičastim zagradama",
+      "rečima begin/end",
+      "tačka-zarezom",
+      "uvlačenjem (indentacijom)"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q008",
+    "ide": "Python",
+    "text": "Šta znači da je Python dinamički tipiziran?",
+    "choices": [
+      "tip mora uvek da se navede",
+      "tip se određuje tokom izvršavanja",
+      "nema tipova podataka",
+      "postoje samo brojevi"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": "q009",
+    "ide": "Python",
+    "text": "Šta ispisuje `print(bool(\"\"))`?",
+    "choices": [
+      "False",
+      "True",
+      "None",
+      "greška"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": "q010",
+    "ide": "Python",
+    "text": "Šta vraća `[1, 2, 3][1:]`?",
+    "choices": [
+      "[1, 2]",
+      "[1]",
+      "[2, 3]",
+      "[2]"
+    ],
     "answer": 2,
     "difficulty": 2
+  },
+  {
+    "id": "q011",
+    "ide": "PyCharm",
+    "text": "Koji JetBrains IDE je namenjen Pythonu?",
+    "choices": [
+      "CLion",
+      "PyCharm",
+      "Rider",
+      "GoLand"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": "q012",
+    "ide": "PyCharm",
+    "text": "Šta PyCharm pravi za novi projekat da bi paketi bili odvojeni od sistema?",
+    "choices": [
+      "CMake projekat",
+      "Maven projekat",
+      ".exe fajl",
+      "virtuelno okruženje (venv)"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q013",
+    "ide": "C",
+    "text": "Kojom funkcijom se ispisuje tekst?",
+    "choices": [
+      "print",
+      "cout",
+      "printf",
+      "echo"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": "q014",
+    "ide": "C",
+    "text": "Kakav je C jezik po paradigmi?",
+    "choices": [
+      "proceduralni",
+      "objektno orijentisan",
+      "funkcionalni",
+      "markup"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q015",
+    "ide": "C",
+    "text": "Koji format u `printf` ispisuje `int`?",
+    "choices": [
+      "%s",
+      "%f",
+      "%c",
+      "%d"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q016",
+    "ide": "C",
+    "text": "Koliko je `7 / 2` ako su oba `int`?",
+    "choices": [
+      "3.5",
+      "3",
+      "4",
+      "3.0"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": "q017",
+    "ide": "C",
+    "text": "Šta je pokazivač?",
+    "choices": [
+      "promenljiva koja čuva adresu",
+      "kopija promenljive",
+      "vrsta niza",
+      "vrsta funkcije"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q018",
+    "ide": "C",
+    "text": "Koji operator daje adresu promenljive?",
+    "choices": [
+      "*",
+      "#",
+      "&",
+      "@"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": "q019",
+    "ide": "C",
+    "text": "Kojom funkcijom se dinamički zauzima memorija?",
+    "choices": [
+      "new",
+      "malloc",
+      "alloc",
+      "create"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": "q020",
+    "ide": "C",
+    "text": "Kojim znakom se završava string?",
+    "choices": [
+      "'\\n'",
+      "' '",
+      "EOF",
+      "'\\0'"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "id": "q021",
+    "ide": "C",
+    "text": "Kako se oslobađa memorija zauzeta sa `malloc`?",
+    "choices": [
+      "delete",
+      "automatski (garbage collector)",
+      "free()",
+      "release()"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": "q022",
+    "ide": "C",
+    "text": "Kako se zove funkcija od koje program počinje?",
+    "choices": [
+      "main",
+      "start",
+      "init",
+      "run"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q023",
+    "ide": "CLion",
+    "text": "Koji JetBrains IDE je namenjen C-u i C++-u?",
+    "choices": [
+      "PyCharm",
+      "GoLand",
+      "WebStorm",
+      "CLion"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q024",
+    "ide": "CLion",
+    "text": "Koji build sistem CLion podrazumevano koristi?",
+    "choices": [
+      "Maven",
+      "CMake",
+      "Gradle",
+      "pip"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": "q025",
+    "ide": "C++",
+    "text": "Čime se ispisuje tekst na ekran?",
+    "choices": [
+      "std::cout",
+      "System.out",
+      "console.log",
+      "echo"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q026",
+    "ide": "C++",
+    "text": "Koji princip OOP-a skriva unutrašnje podatke klase?",
+    "choices": [
+      "nasleđivanje",
+      "polimorfizam",
+      "enkapsulacija",
+      "rekurzija"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": "q027",
+    "ide": "C++",
+    "text": "Kojom ključnom rečju se pravi objekat na heap-u?",
+    "choices": [
+      "alloc",
+      "new",
+      "create",
+      "make"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": "q028",
+    "ide": "C++",
+    "text": "Koji STL kontejner je dinamički niz?",
+    "choices": [
+      "std::map",
+      "std::set",
+      "std::pair",
+      "std::vector"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "id": "q029",
+    "ide": "C++",
+    "text": "Kojim znakom počinje ime destruktora?",
+    "choices": [
+      "!",
+      "#",
+      "~",
+      "&"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": "q030",
+    "ide": "C++",
+    "text": "Kako klasa B nasleđuje klasu A?",
+    "choices": [
+      "class B : public A",
+      "class B extends A",
+      "class B inherits A",
+      "class B(A)"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": "q031",
+    "ide": "C++",
+    "text": "Kako se piše null pokazivač u modernom C++-u?",
+    "choices": [
+      "NULLPTR",
+      "nil",
+      "none",
+      "nullptr"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q032",
+    "ide": "C++",
+    "text": "Šta omogućava ključna reč `virtual` kod metode?",
+    "choices": [
+      "metoda postaje konstantna",
+      "izvedena klasa može da je redefiniše",
+      "metoda postaje statička",
+      "metoda se ne može pozvati"
+    ],
+    "answer": 1,
+    "difficulty": 3
+  },
+  {
+    "id": "q033",
+    "ide": "C++",
+    "text": "Šta je preopterećenje (overloading) funkcije?",
+    "choices": [
+      "više funkcija istog imena, različitih parametara",
+      "funkcija koja poziva samu sebe",
+      "funkcija bez povratne vrednosti",
+      "funkcija sa previše koda"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": "q034",
+    "ide": "C++",
+    "text": "Šta je `x` u `void f(int& x)`?",
+    "choices": [
+      "kopija",
+      "niz",
+      "referenca",
+      "konstanta"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": "q035",
+    "ide": "CLion",
+    "text": "Koji od ovih debuggera CLion koristi za C++?",
+    "choices": [
+      "pdb",
+      "GDB",
+      "JDB",
+      "Xdebug"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": "q036",
+    "ide": "CLion",
+    "text": "U kom fajlu je opisan CMake projekat u CLion-u?",
+    "choices": [
+      "pom.xml",
+      "package.json",
+      "requirements.txt",
+      "CMakeLists.txt"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q037",
+    "ide": "Java",
+    "text": "Kako se zove metoda od koje program počinje?",
+    "choices": [
+      "start",
+      "run",
+      "main",
+      "init"
+    ],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": "q038",
+    "ide": "Java",
+    "text": "Na čemu se izvršava Java bajtkod?",
+    "choices": [
+      "JVM",
+      "CLR",
+      "direktno na procesoru",
+      "V8"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q039",
+    "ide": "Java",
+    "text": "Kojom ključnom rečju klasa nasleđuje drugu klasu?",
+    "choices": [
+      "implements",
+      "inherits",
+      ":",
+      "extends"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q040",
+    "ide": "Java",
+    "text": "Kojom ključnom rečju klasa implementira interfejs?",
+    "choices": [
+      "extends",
+      "implements",
+      "uses",
+      "with"
+    ],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": "q041",
+    "ide": "Java",
+    "text": "Šta radi garbage collector?",
+    "choices": [
+      "automatski oslobađa memoriju koja se ne koristi",
+      "briše nepotrebne fajlove",
+      "ispravlja greške u kodu",
+      "kompajlira kod"
+    ],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q042",
+    "ide": "Java",
+    "text": "Šta ispisuje `System.out.println(10 / 4);`?",
+    "choices": [
+      "2.5",
+      "3",
+      "2",
+      "2.0"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": "q043",
+    "ide": "Java",
+    "text": "Kojom ključnom rečju se pravi konstanta?",
+    "choices": [
+      "const",
+      "final",
+      "static",
+      "let"
+    ],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": "q044",
+    "ide": "Java",
+    "text": "Koliko klasa jedna Java klasa može direktno da nasledi?",
+    "choices": [
+      "neograničeno",
+      "najviše dve",
+      "nijednu",
+      "samo jednu"
+    ],
+    "answer": 3,
+    "difficulty": 2
+  },
+  {
+    "id": "q045",
+    "ide": "Java",
+    "text": "Kako se dobija dužina niza `arr`?",
+    "choices": [
+      "arr.length()",
+      "arr.size()",
+      "arr.length",
+      "len(arr)"
+    ],
+    "answer": 2,
+    "difficulty": 2
+  },
+  {
+    "id": "q046",
+    "ide": "Java",
+    "text": "Kako se porede sadržaji dva stringa `a` i `b`?",
+    "choices": [
+      "a.equals(b)",
+      "a == b",
+      "a.same(b)",
+      "a === b"
+    ],
+    "answer": 0,
+    "difficulty": 2
+  },
+  {
+    "id": "q047",
+    "ide": "IntelliJ IDEA",
+    "text": "Koji JetBrains IDE je prvenstveno namenjen Javi?",
+    "choices": [
+      "PyCharm",
+      "CLion",
+      "PhpStorm",
+      "IntelliJ IDEA"
+    ],
+    "answer": 3,
+    "difficulty": 1
+  },
+  {
+    "id": "q048",
+    "ide": "IntelliJ IDEA",
+    "text": "Koje build alate IntelliJ IDEA podržava za Java projekte?",
+    "choices": [
+      "CMake i Make",
+      "Maven i Gradle",
+      "pip i conda",
+      "npm i yarn"
+    ],
+    "answer": 1,
+    "difficulty": 1
   }
 ]

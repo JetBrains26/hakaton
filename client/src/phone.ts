@@ -158,6 +158,25 @@ function renderStrikes(): void {
   }
 }
 
+/**
+ * Tekst pitanja: delovi između `backtickova` se prikazuju kao kod (monospace).
+ * Gradi se preko čvorova (bez innerHTML), a sve je u jednom <span> jer je .question flex kontejner.
+ */
+function setQuestionText(el: HTMLElement, text: string): void {
+  const span = document.createElement('span');
+  text.split('`').forEach((part, i) => {
+    if (!part) return;
+    if (i % 2 === 1) {
+      const code = document.createElement('code');
+      code.textContent = part;
+      span.append(code);
+    } else {
+      span.append(part);
+    }
+  });
+  el.replaceChildren(span);
+}
+
 function setHint(): void {
   const h = $('q-hint');
   h.textContent = feedback || `Answer before the bar runs out  ·  ${GAME_RULES.MAX_WRONG} tries per potato`;
@@ -174,7 +193,7 @@ function renderQuestion(): void {
   questionKey = key;
 
   const qt = $('q-text');
-  qt.textContent = q ? q.text : 'Loading question…';
+  setQuestionText(qt, q ? q.text : 'Loading question…');
   qt.classList.toggle('long', !!q && q.text.length > 60);
   $('q-tab').textContent = q ? `Question.kt · ${q.ide}` : 'Question.kt';
   const box = $('q-options');

@@ -90,6 +90,7 @@ body.shaking #stage { animation: screen-shake .5s; }
   font: 600 22px/1.2 var(--sans);
 }
 .question.long { font-size: 18px; }
+.question code { font: 600 .9em var(--mono); color: var(--orange); background: var(--track); padding: 0 .3em; border-radius: 5px; white-space: nowrap; }
 #q-bar { position: absolute; left: 32px; top: 134px; width: 780px; }
 #t-bar { position: absolute; left: 32px; top: 82px; width: 280px; }
 
