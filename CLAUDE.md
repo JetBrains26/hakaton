@@ -10,8 +10,8 @@ Kad istekne runda, ko ga drži — ispada. Poslednji preostali dobija nagradu.
 - **Runda traje tačno 30 s.** Kad istekne, holder ispada. Runde se ponavljaju dok ne ostane 1 → igra traje najviše 90 s.
 - Na početku runde krompirić dobija **nasumičan** živ igrač.
 - Pitanje ima **4 ponuđena odgovora**. Pogrešan odgovor → **odmah novo pitanje** (fitilj gori dalje).
-- Posle tačnog odgovora holder **bira kome baca**. Ne sme nazad onome od koga je dobio — **osim kad su ostala 2 igrača**.
-- **Ne sme se baciti igraču koji nije povezan.** Holder nikad ne sme ostati bez mete: ako je jedini povezan onaj od koga je dobio — sme nazad; ako niko drugi nije povezan — sme bilo kome živom.
+- Posle tačnog odgovora holder **bira kome baca — bilo kome živom**, uključujući i onoga od koga je dobio.
+- **Ne sme se baciti igraču koji nije povezan.** Holder nikad ne sme ostati bez mete: ako niko drugi nije povezan — sme bilo kome živom.
 - Server računa dozvoljene mete i šalje ih u `game:state` kao `validTargets` — frontend ih samo prikazuje, ostale posivi.
 - Prekid veze: igrač se vraća preko tokena (localStorage). Fitilj za to vreme gori.
 - Pobednik: kratak `winCode` se prikazuje i na telefonu i na laptopu — osoba na štandu upoređuje.

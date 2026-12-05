@@ -193,24 +193,24 @@ describe('runda', () => {
     expect(game.throwTo(ids[0]!, 'nema')).toEqual({ ok: false, error: 'INVALID_TARGET' });
   });
 
-  it('sa 3+ živih ne sme nazad onome od koga je dobio', () => {
-    const { game, ids, answerCorrectly } = setup({ players: 3 });
+  it('sme da baci bilo kome živom, uključujući i onoga od koga je dobio', () => {
+    const { game, ids, answerCorrectly } = setup({ players: 4 });
     game.start();
     answerCorrectly();
     game.throwTo(ids[0]!, ids[1]!);
     answerCorrectly();
-    expect(game.validTargets()).toEqual([ids[2]]);
-    expect(game.throwTo(ids[1]!, ids[0]!)).toEqual({ ok: false, error: 'INVALID_TARGET' });
-    expect(game.throwTo(ids[1]!, ids[2]!)).toEqual({ ok: true });
+    expect(game.validTargets()).toEqual([ids[0], ids[2], ids[3]]);
+    expect(game.throwTo(ids[1]!, ids[0]!)).toEqual({ ok: true });
   });
 
-  it('sa 2 živa sme nazad (nema drugog izbora)', () => {
-    const { game, ids, answerCorrectly } = setup({ players: 2 });
-    game.start();
+  it('ne sme igraču koji je već ispao', () => {
+    const { game, clock, ids, answerCorrectly } = setup({ players: 3 });
+    game.start(); // holder ids[0]
+    clock.advance(GAME_RULES.ROUND_MS + GAME_RULES.BETWEEN_ROUNDS_MS); // ids[0] ispada, runda 2
     answerCorrectly();
-    game.throwTo(ids[0]!, ids[1]!);
-    answerCorrectly();
-    expect(game.throwTo(ids[1]!, ids[0]!)).toEqual({ ok: true });
+    const holder = game.getPublicState().holderId!;
+    expect(game.validTargets()).not.toContain(ids[0]);
+    expect(game.throwTo(holder, ids[0]!)).toEqual({ ok: false, error: 'INVALID_TARGET' });
   });
 
   it('ne sme igraču koji nije povezan', () => {
@@ -230,16 +230,6 @@ describe('runda', () => {
     answerCorrectly();
     game.setConnected(ids[1]!, true);
     expect(state().validTargets).toEqual([ids[1], ids[2]]);
-  });
-
-  it('ako je jedini drugi povezan onaj od koga je dobio — sme nazad', () => {
-    const { game, ids, answerCorrectly } = setup({ players: 3 });
-    game.start();
-    answerCorrectly();
-    game.throwTo(ids[0]!, ids[1]!);
-    game.setConnected(ids[2]!, false);
-    answerCorrectly();
-    expect(game.validTargets()).toEqual([ids[0]]);
   });
 
   it('ako niko drugi nije povezan — sme bilo kome živom (holder nikad bez mete)', () => {

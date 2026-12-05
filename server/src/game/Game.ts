@@ -186,18 +186,14 @@ export class Game {
   }
 
   /**
-   * Kome holder sme da baci: živ, ne on sam, povezan, i ne onaj od koga je dobio (osim kad su ostala 2).
-   * Holder nikad ne sme ostati bez mete (to bi bila sigurna eksplozija bez njegove krivice), pa redom popuštamo:
-   *   1. povezani, bez vraćanja
-   *   2. povezani, sa vraćanjem   (npr. 3 živa, a treći je bez veze)
-   *   3. svi živi                 (niko drugi nije povezan)
+   * Kome holder sme da baci: bilo kom živom igraču osim sebe, ako je povezan (sme i nazad).
+   * Holder nikad ne sme ostati bez mete (to bi bila sigurna eksplozija bez njegove krivice):
+   * ako niko drugi nije povezan, sme bilo kome živom.
    */
   validTargets(): string[] {
     const others = this.alivePlayers().filter((p) => p.id !== this.holderId);
     const connected = others.filter((p) => p.connected);
-    const noBack = connected.filter((p) => p.id !== this.previousHolderId);
-    const allowed = noBack.length > 0 ? noBack : connected.length > 0 ? connected : others;
-    return allowed.map((p) => p.id);
+    return (connected.length > 0 ? connected : others).map((p) => p.id);
   }
 
   private startRound(): void {
