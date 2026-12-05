@@ -213,8 +213,48 @@ describe('igra', () => {
     const thrownSeen = waitFor(h, 'game:thrown');
     const bGetsQ = waitFor(b.c, 'player:question');
     expect(await a.c.emitWithAck('player:throw', { targetId: b.id })).toEqual({ ok: true });
-    expect(await thrownSeen).toEqual({ fromId: a.id, toId: b.id });
+    expect(await thrownSeen).toEqual({ fromId: a.id, toId: b.id, auto: false });
     await bGetsQ;
+  });
+
+  it('istek roka: holder dobija player:missed i novo pitanje; posle roka za bacanje svi vide auto bacanje', async () => {
+    // poseban server sa kratkim rokovima
+    const fast = createGameServer({
+      hostKey: HOST_KEY,
+      questions,
+      gameOptions: { random: () => 0, timings: { ANSWER_MS: 150, THROW_MS: 150 } },
+    });
+    await new Promise<void>((r) => fast.httpServer.listen(0, r));
+    const fastUrl = `http://localhost:${(fast.httpServer.address() as AddressInfo).port}`;
+    const mk = (auth: HandshakeAuth) => {
+      const c = connectClient(fastUrl, { auth, transports: ['websocket'], forceNew: true, reconnection: false }) as Client;
+      clients.push(c);
+      return c;
+    };
+    try {
+      const h = mk({ role: 'host', hostKey: HOST_KEY });
+      const a = mk({ role: 'player' });
+      const b = mk({ role: 'player' });
+      await waitFor(h, 'game:state');
+      expect((await a.emitWithAck('player:join', { name: 'Ana' })).ok).toBe(true);
+      const bj = await b.emitWithAck('player:join', { name: 'Boki' });
+      if (!bj.ok) throw new Error(bj.error);
+
+      const q1p = waitFor(a, 'player:question');
+      const missed = waitFor(a, 'player:missed');
+      await h.emitWithAck('host:start');
+      const q1 = await q1p;
+      const q2p = waitFor(a, 'player:question', (q) => q.id !== q1.id);
+      expect(await missed).toEqual({ reason: 'timeout', wrongStreak: 1 });
+      const q2 = await q2p;
+
+      const auto = waitFor(h, 'game:thrown');
+      expect(await a.emitWithAck('player:answer', { questionId: q2.id, choice: answerOf(q2.id) })).toEqual({ ok: true, correct: true });
+      expect(await auto).toMatchObject({ toId: bj.playerId, auto: true });
+    } finally {
+      fast.game.dispose();
+      await new Promise<void>((r) => fast.io.close(() => r()));
+    }
   });
 
   it('akcije van reda vraćaju grešku umesto da se izvrše', async () => {

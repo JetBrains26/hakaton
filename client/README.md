@@ -1,7 +1,19 @@
 # client/ — frontend (vlasnik: #2)
 
-Ovaj folder je tvoj — alat po izboru (preporuka: **Vite**, multi-page, TypeScript).
-Backend je gotov i radi; ovde je sve što ti treba da se povežeš. Pravila igre su u `CLAUDE.md` u korenu.
+**Vite + TypeScript, multi-page.** Pravila igre su u `CLAUDE.md` u korenu.
+
+| Fajl | Šta |
+|---|---|
+| `index.html` + `src/phone.ts` + `src/styles/phone.css` | telefon (landscape 844×390, prati Figma ekrane) |
+| `host.html` + `src/host.ts` + `src/styles/host.css` | laptop: lobi, Start / New game, tok igre, pobednik |
+| `src/ui.ts` + `src/styles/base.css` | zajedničko: krompir i faze vrućine, eksplozija, trake za rok, poruke |
+| `src/net.ts` | socket.io konekcija, korekcija sata, bezbedan localStorage |
+
+```bash
+npm run dev           # server na :3000
+npm run dev:client    # Vite na :5173 → telefon http://<ip>:5173/   laptop http://localhost:5173/host.html?key=<HOST_KEY>
+npm run build         # server + client/dist
+```
 
 ## 1. Gde je server
 
@@ -71,10 +83,11 @@ Server šalje **celo stanje** (`game:state`) posle svake promene. Ti samo prikaz
 
 | Događaj | Ko dobija | Šta prikazati |
 |---|---|---|
-| `game:state` | svi | sve: lobi, ko drži krompirić, tajmer, ko je ispao, pobednik |
-| `player:question` | samo telefon koji drži krompirić | pitanje + 4 dugmeta |
-| `game:thrown` | svi | animacija leta krompirića (`fromId` → `toId`) |
-| `game:exploded` | svi | animacija eksplozije kod `playerId` |
+| `game:state` | svi | sve: lobi, ko drži krompirić, vrućina (`heat`, `cracking`), rok koraka, ko je ispao, pobednik |
+| `player:question` | samo telefon koji drži krompirić | pitanje + 4 dugmeta (i posle greške — uvek drugo pitanje) |
+| `player:missed` | samo holder | „Wrong!” / „Time's up!” (`reason`), `wrongStreak` |
+| `game:thrown` | svi | animacija leta (`fromId` → `toId`); `auto: true` = server bacio jer holder nije stigao |
+| `game:eliminated` | svi | eksplozija (`reason: 'boom'`) ili ispadanje zbog 2 greške (`reason: 'wrong'`) |
 | `player:removed` | izbačen telefon | obriši token, nazad na prijavu |
 
 Akcije (sve vraćaju `{ ok: true, ... }` ili `{ ok: false, error }`):
@@ -90,10 +103,11 @@ Akcije (sve vraćaju `{ ok: true, ... }` ili `{ ok: false, error }`):
 
 ### Važne stvari
 - **Kome se baca:** koristi `state.validTargets` — server je već izračunao (živi, povezani). Ostale posivi. Ne računaj sam.
-- **Tajmer:** server i telefon nemaju isti sat. Računaj ovako:
+- **Nema tajmera za eksploziju** — fitilj je skriven. Prikazuj `heat` (0 miran … 3 kritičan) i `cracking` (poslednja sekunda).
+- **Rok za korak** (5 s odgovor / 3 s bacanje) je tanka traka. Server i telefon nemaju isti sat:
   ```ts
-  const offset = state.serverNow - Date.now();                 // pri svakom game:state
-  const msLeft = state.roundEndsAt! - (Date.now() + offset);   // u requestAnimationFrame petlji
+  const offset = state.serverNow - Date.now();                    // pri svakom game:state
+  const msLeft = state.stepEndsAt! - (Date.now() + offset);       // ukupno: state.stepMs
   ```
 - **Faze:** `lobby` → `playing` → `exploded` (pauza 3 s) → `playing` … → `finished`.
 - **Pobednik:** `state.winner = { playerId, name, winCode }` — `winCode` prikaži VELIKO i na telefonu i na laptopu (poredi se na štandu).
@@ -109,10 +123,7 @@ npm run bots -- --url https://vruci-krompiric.onrender.com --start --loop --key 
 #   ↑ partija za partijom — otvori /host?key=... i gledaj ceo tok: lobi, bacanja, eksplozije, pobednik
 ```
 
-## 6. Dev proxy (opciono)
+## 6. Dev proxy
 
-Umesto `VITE_SERVER_URL` možeš da proksiraš socket kroz Vite (onda je i u razvoju ista adresa):
-```ts
-// vite.config.ts
-server: { proxy: { '/socket.io': { target: 'http://localhost:3000', ws: true } } }
-```
+`vite.config.ts` već proksira `/socket.io` na `localhost:3000`, pa u razvoju ne treba `VITE_SERVER_URL`.
+Za rad protiv Render servera: `client/.env.local` → `VITE_SERVER_URL=https://vruci-krompiric.onrender.com`.

@@ -25,7 +25,7 @@ export interface AppOptions {
   /** Folder sa buildovanim frontendom; ako ne postoji, '/' vraća poruku da frontend nije buildovan. */
   clientDist?: string;
   /** Prosleđuje se igri (npr. kraći lobi tajmer u testovima). */
-  gameOptions?: Pick<GameOptions, 'clock' | 'random' | 'lobbyDisconnectMs'>;
+  gameOptions?: Pick<GameOptions, 'clock' | 'random' | 'lobbyDisconnectMs' | 'timings'>;
 }
 
 export interface GameServer {
@@ -97,8 +97,9 @@ export function createGameServer(opts: AppOptions): GameServer {
     listener: {
       stateChanged: () => io.emit('game:state', game.getPublicState()),
       question: (playerId, q) => io.to(playerRoom(playerId)).emit('player:question', q),
-      exploded: (playerId, round) => io.emit('game:exploded', { playerId, round }),
-      thrown: (fromId, toId) => io.emit('game:thrown', { fromId, toId }),
+      missed: (playerId, reason, wrongStreak) => io.to(playerRoom(playerId)).emit('player:missed', { reason, wrongStreak }),
+      eliminated: (playerId, round, reason) => io.emit('game:eliminated', { playerId, round, reason }),
+      thrown: (fromId, toId, auto) => io.emit('game:thrown', { fromId, toId, auto }),
       removed: (playerId) => {
         io.to(playerRoom(playerId)).emit('player:removed');
         io.in(playerRoom(playerId)).socketsLeave(playerRoom(playerId));

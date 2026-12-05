@@ -83,6 +83,9 @@ class Bot {
     });
     s.on('connect_error', (e) => log(this.name, `❌ ne mogu da se povežem: ${e.message}`));
     s.on('player:question', (q) => this.onQuestion(q));
+    s.on('player:missed', ({ reason }) => {
+      if (reason === 'timeout') log(this.name, '⏱ istekao rok za odgovor');
+    });
     s.on('game:state', (st) => this.onState(st));
     s.on('player:removed', () => {
       log(this.name, '👋 izbačen (reset) — vraćam se u lobi');
@@ -119,7 +122,7 @@ class Bot {
     this.timer = setTimeout(async () => {
       const res = await this.socket.emitWithAck('player:answer', { questionId: q.id, choice });
       if (res.ok) log(this.name, res.correct ? `✔ tačno: ${q.text}` : `✘ pogrešno: ${q.text}`);
-    }, rand(1500, 4500));
+    }, rand(1200, 4600)); // rok je 5 s (GAME_RULES.ANSWER_MS); spori botovi (--speed < 1) ponekad zakasne
   }
 
   private onState(st: PublicGameState): void {
@@ -140,7 +143,7 @@ class Bot {
       const res = await this.socket.emitWithAck('player:throw', { targetId: target });
       if (res.ok) log(this.name, `🥔 → ${this.names.get(target) ?? target}`);
       else this.throwScheduled = false;
-    }, rand(500, 1500));
+    }, rand(500, 1800)); // rok za bacanje je 3 s (GAME_RULES.THROW_MS)
   }
 
   private cancel(): void {
@@ -163,7 +166,12 @@ function runHost(): ClientSocket {
   const names = new Map<string, string>();
 
   host.on('connect_error', (e) => log('HOST', `❌ ${e.message === 'UNAUTHORIZED' ? 'pogrešan HOST_KEY' : e.message}`));
-  host.on('game:exploded', ({ playerId, round }) => log('HOST', `💥 runda ${round}: eksplodirao ${names.get(playerId) ?? playerId}`));
+  host.on('game:eliminated', ({ playerId, round, reason }) =>
+    log('HOST', `${reason === 'boom' ? '💥' : '✘✘'} runda ${round}: ispao ${names.get(playerId) ?? playerId} (${reason === 'boom' ? 'eksplozija' : 'dve greške'})`),
+  );
+  host.on('game:thrown', ({ fromId, toId, auto }) => {
+    if (auto) log('HOST', `⏱ ${names.get(fromId) ?? fromId} nije bacio na vreme → ${names.get(toId) ?? toId}`);
+  });
   host.on('game:state', async (st) => {
     for (const p of st.players) names.set(p.id, p.name);
     if (st.phase === 'lobby' && !starting && st.players.length >= COUNT) {
