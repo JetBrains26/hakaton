@@ -104,6 +104,16 @@ describe('HTTP', () => {
     const res = await fetch(`${url}/health`);
     expect(await res.json()).toEqual({ ok: true });
   });
+
+  it('CORS: frontend u razvoju (localhost, lokalna mreža) sme da se poveže, tuđi sajt ne', async () => {
+    const corsFor = async (origin: string) =>
+      (await fetch(`${url}/socket.io/?EIO=4&transport=polling`, { headers: { Origin: origin } })).headers.get(
+        'access-control-allow-origin',
+      );
+    expect(await corsFor('http://localhost:5173')).toBe('http://localhost:5173');
+    expect(await corsFor('http://192.168.1.23:5173')).toBe('http://192.168.1.23:5173');
+    expect(await corsFor('https://zli-sajt.com')).toBeNull();
+  });
 });
 
 // ───────────────────────── Autentikacija ─────────────────────────

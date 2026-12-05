@@ -34,6 +34,14 @@ export interface GameServer {
   game: Game;
 }
 
+/** Adrese sa kojih frontend u razvoju sme da se poveže: localhost i lokalna mreža (bilo koji port). */
+export const DEV_ORIGINS = [
+  /^http:\/\/localhost(:\d+)?$/,
+  /^http:\/\/127\.0\.0\.1(:\d+)?$/,
+  /^http:\/\/192\.168\.\d{1,3}\.\d{1,3}(:\d+)?$/,
+  /^http:\/\/10\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d+)?$/,
+];
+
 /** Socket sobe: 'host' = laptop(ovi), 'player:<id>' = telefon(i) konkretnog igrača. */
 const playerRoom = (id: string) => `player:${id}`;
 
@@ -76,6 +84,9 @@ export function createGameServer(opts: AppOptions): GameServer {
     // Telefoni često kratko gube vezu (zaključan ekran, prelazak Wi-Fi ↔ 4G).
     pingInterval: 5_000,
     pingTimeout: 5_000,
+    // Frontend u razvoju (npr. Vite na localhost:5173 ili telefon na istoj Wi-Fi mreži)
+    // sme da se poveže direktno na ovaj server. U produkciji je frontend na istoj adresi pa CORS nije potreban.
+    cors: { origin: DEV_ORIGINS },
   });
 
   // ───────────────────────── Igra ─────────────────────────
