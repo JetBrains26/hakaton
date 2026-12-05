@@ -195,7 +195,7 @@ function renderQuestion(): void {
   const qt = $('q-text');
   setQuestionText(qt, q ? q.text : 'Loading question…');
   qt.classList.toggle('long', !!q && q.text.length > 60);
-  $('q-tab').textContent = q ? `Question.kt · ${q.ide}` : 'Question.kt';
+  $('q-tab').textContent = q ? `IDE: ${q.ide}` : 'IDE';
   const box = $('q-options');
   box.innerHTML = '';
   (q?.choices ?? []).slice(0, 4).forEach((opt, i) => {

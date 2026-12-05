@@ -82,7 +82,7 @@ body.shaking #stage { animation: screen-shake .5s; }
 .qbox .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); }
 .qbox .dots i:nth-child(2) { background: var(--orange); }
 .qbox .dots i:nth-child(3) { background: var(--purple); }
-.qbox .tab { position: absolute; left: 66px; top: 11px; font: 400 11px var(--mono); color: var(--gray); }
+.qbox .tab { position: absolute; left: 66px; top: 7px; max-width: 55%; overflow: hidden; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: #fff; font: 700 12px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
 .qbox .onyou { position: absolute; right: 18px; top: 10px; font: 800 13px var(--mono); }
 .question {
   position: absolute; left: 20px; right: 20px; top: 30px; bottom: 6px; margin: 0;
