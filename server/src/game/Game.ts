@@ -146,25 +146,109 @@ export class Game {
   // ───────────────────────── Tok igre ─────────────────────────
 
   start(): Result {
-    // TODO(backend): proveri lobby + MIN_PLAYERS, pa startRound()
-    throw new Error('Not implemented');
+    if (this.phase !== 'lobby') return { ok: false, error: 'GAME_IN_PROGRESS' };
+    if (this.players.length < GAME_RULES.MIN_PLAYERS) return { ok: false, error: 'NOT_ENOUGH_PLAYERS' };
+    this.round = 0;
+    this.usedQuestionIds.clear();
+    this.startRound();
+    return { ok: true };
   }
 
   answer(playerId: string, questionId: string, choice: number): Result<{ correct: boolean }> {
-    // TODO(backend): samo holder u koraku 'answering', questionId mora biti trenutno pitanje (inače STALE_QUESTION);
-    // tačno → holderStep = 'throwing'; netačno → odmah novo pitanje
-    throw new Error('Not implemented');
+    if (this.phase !== 'playing' || playerId !== this.holderId) return { ok: false, error: 'NOT_YOUR_TURN' };
+    if (this.holderStep !== 'answering' || !this.currentQuestion) return { ok: false, error: 'WRONG_STEP' };
+    // Dupli klik ili zakasneo odgovor na prethodno pitanje — ignoriši, ne kažnjavaj.
+    if (questionId !== this.currentQuestion.id) return { ok: false, error: 'STALE_QUESTION' };
+
+    const correct = choice === this.currentQuestion.answer;
+    if (correct) {
+      this.holderStep = 'throwing';
+      this.currentQuestion = null;
+      this.listener.stateChanged();
+    } else {
+      // Pogrešno → odmah novo pitanje, fitilj gori dalje.
+      this.giveQuestion(playerId);
+    }
+    return { ok: true, correct };
   }
 
   throwTo(playerId: string, targetId: string): Result {
-    // TODO(backend): samo holder u koraku 'throwing'; meta mora biti živa, ne on sam,
-    // i ne previousHolderId osim kad su ostala 2 igrača; emit thrown + novo pitanje meti
-    throw new Error('Not implemented');
+    if (this.phase !== 'playing' || playerId !== this.holderId) return { ok: false, error: 'NOT_YOUR_TURN' };
+    if (this.holderStep !== 'throwing') return { ok: false, error: 'WRONG_STEP' };
+    if (!this.validTargets().includes(targetId)) return { ok: false, error: 'INVALID_TARGET' };
+
+    this.previousHolderId = playerId;
+    this.holderId = targetId;
+    this.listener.thrown(playerId, targetId);
+    this.giveQuestion(targetId);
+    this.listener.stateChanged();
+    return { ok: true };
   }
 
-  // TODO(backend): private startRound() — nasumičan živ igrač dobija krompirić, roundEndsAt = now + ROUND_MS, timer → explode()
-  // TODO(backend): private explode() — holder ispada; ako je ostao 1 → finished + winner/winCode, inače posle BETWEEN_ROUNDS_MS startRound()
-  // TODO(backend): private nextQuestion() — nasumično, bez ponavljanja; ako ponestane, resetuj usedQuestionIds
+  /** Kome holder sme da baci: živi, ne on sam, ne onaj od koga je dobio (osim kad su ostala 2). */
+  validTargets(): string[] {
+    const others = this.alivePlayers().filter((p) => p.id !== this.holderId);
+    const allowed = others.length > 1 ? others.filter((p) => p.id !== this.previousHolderId) : others;
+    return allowed.map((p) => p.id);
+  }
+
+  private startRound(): void {
+    const alive = this.alivePlayers();
+    this.round += 1;
+    this.phase = 'playing';
+    this.holderId = this.pick(alive).id;
+    this.previousHolderId = null;
+    this.roundEndsAt = this.clock.now() + GAME_RULES.ROUND_MS;
+    this.setTimer(() => this.explode(), GAME_RULES.ROUND_MS);
+    this.giveQuestion(this.holderId);
+    this.listener.stateChanged();
+  }
+
+  private explode(): void {
+    this.timer = null;
+    const loserId = this.holderId;
+    const loser = loserId ? this.findPlayer(loserId) : undefined;
+    if (loser) loser.alive = false;
+
+    this.holderId = null;
+    this.holderStep = null;
+    this.previousHolderId = null;
+    this.roundEndsAt = null;
+    this.currentQuestion = null;
+    if (loserId) this.listener.exploded(loserId, this.round);
+
+    const alive = this.alivePlayers();
+    if (alive.length <= 1) {
+      this.phase = 'finished';
+      const w = alive[0];
+      this.winner = w ? { playerId: w.id, name: w.name, winCode: this.makeWinCode() } : null;
+    } else {
+      this.phase = 'exploded';
+      this.setTimer(() => this.startRound(), GAME_RULES.BETWEEN_ROUNDS_MS);
+    }
+    this.listener.stateChanged();
+  }
+
+  /** Postavlja novo pitanje holderu i šalje mu ga. */
+  private giveQuestion(playerId: string): void {
+    this.holderStep = 'answering';
+    this.currentQuestion = this.nextQuestion();
+    this.listener.question(playerId, toDTO(this.currentQuestion));
+  }
+
+  /** Nasumično pitanje koje se još nije pojavilo u partiji; kad ponestane, kreće ispočetka. */
+  private nextQuestion(): Question {
+    let pool = this.questions.filter((q) => !this.usedQuestionIds.has(q.id));
+    if (pool.length === 0) {
+      this.usedQuestionIds.clear();
+      // Ne daj isto pitanje dva puta zaredom ni posle resetovanja.
+      pool = this.questions.filter((q) => q.id !== this.currentQuestion?.id);
+      if (pool.length === 0) pool = this.questions;
+    }
+    const q = this.pick(pool);
+    this.usedQuestionIds.add(q.id);
+    return q;
+  }
 
   // ───────────────────────── Stanje ─────────────────────────
 
@@ -196,6 +280,27 @@ export class Game {
 
   private findPlayer(id: string): Player | undefined {
     return this.players.find((p) => p.id === id);
+  }
+
+  private alivePlayers(): Player[] {
+    return this.players.filter((p) => p.alive);
+  }
+
+  private pick<T>(items: readonly T[]): T {
+    const item = items[Math.floor(this.random() * items.length)];
+    if (item === undefined) throw new Error('pick() iz praznog niza');
+    return item;
+  }
+
+  /** 4 znaka bez onih koji se lako pomešaju (0/O, 1/I/L). */
+  private makeWinCode(): string {
+    const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    return Array.from({ length: 4 }, () => this.pick([...alphabet])).join('');
+  }
+
+  private setTimer(fn: () => void, ms: number): void {
+    this.clearTimer();
+    this.timer = this.clock.setTimeout(fn, ms);
   }
 
   private clearTimer(): void {

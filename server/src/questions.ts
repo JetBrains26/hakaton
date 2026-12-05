@@ -16,6 +16,7 @@ export function toDTO(q: Question): QuestionDTO {
 /** Proverava format; baca grešku sa spiskom svih problema da autor sadržaja zna šta da popravi. */
 export function validateQuestions(data: unknown): Question[] {
   if (!Array.isArray(data)) throw new Error('questions.json mora biti niz pitanja');
+  if (data.length === 0) throw new Error('questions.json ne sme biti prazan');
 
   const errors: string[] = [];
   const ids = new Set<string>();
