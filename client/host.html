@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19191C">
+  <title>Flaming Potato · Host</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-heat="0">
+  <header class="top">
+    <h1 class="grad-text">Flaming Potato</h1>
+    <span id="round" class="label"></span>
+    <span class="spacer"></span>
+    <span id="conn" class="conn">connecting…</span>
+    <button id="btn-reset" class="btn ghost" type="button">New game</button>
+  </header>
+
+  <!-- Ključ nedostaje ili je pogrešan -->
+  <section id="view-key" class="view">
+    <p class="kicker grad-text">HOST</p>
+    <h2>Open this page as <code>/host?key=…</code></h2>
+    <p class="sub" id="key-msg">The host key is missing.</p>
+  </section>
+
+  <!-- Lobi -->
+  <section id="view-lobby" class="view">
+    <div class="lobby-left">
+      <div class="potato big" id="lobby-potato"></div>
+      <p class="kicker grad-text">JOIN ON YOUR PHONE</p>
+      <p class="join-url" id="join-url"></p>
+      <p class="sub">Same Wi-Fi · landscape · 2–4 players</p>
+    </div>
+    <div class="lobby-right">
+      <p class="label">PLAYERS <span id="lobby-count"></span></p>
+      <ul id="lobby-list" class="hplayers"></ul>
+      <button id="btn-start" class="btn fire" type="button">Light the fuse 🔥</button>
+      <p id="start-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Igra -->
+  <section id="view-game" class="view">
+    <div class="arena">
+      <div class="heat-glow"></div>
+      <div class="potato big" id="game-potato"></div>
+      <p class="label" id="holder-label">The flame is with</p>
+      <h2 class="holder grad-text" id="holder-name"></h2>
+      <p class="step" id="holder-step"></p>
+      <div class="move-bar" id="step-bar"><i></i></div>
+    </div>
+    <ul id="game-list" class="hplayers cards"></ul>
+  </section>
+
+  <!-- Kraj -->
+  <section id="view-over" class="view">
+    <div class="potato big" data-static="happy" id="over-potato"></div>
+    <div>
+      <p class="kicker" style="color: var(--orange)">WINNER</p>
+      <h2 class="winner grad-text" id="winner-name"></h2>
+      <p class="label">PRIZE CODE</p>
+      <p class="code grad-text" id="winner-code"></p>
+      <p class="sub">Compare with the code on the winner's phone</p>
+    </div>
+  </section>
+
+  <script type="module" src="/src/host.ts"></script>
+</body>
+</html>

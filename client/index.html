@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#19191C">
+  <title>Flaming Potato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-heat="0">
+  <div id="heat"></div>
+
+  <!-- Ceo ekran 844×390 (kao u Figmi), skaliran da stane na telefon -->
+  <main id="stage" data-screen="join">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <!-- 1. Prijava -->
+    <section id="screen-join" class="screen active">
+      <div class="potato" id="join-potato"></div>
+      <h1 class="title grad-text">Flaming<br>Potato</h1>
+      <p class="tagline abs">// answer fast · pass it on · don't get burned</p>
+      <p id="join-note" class="join-note abs"></p>
+      <form id="join-form" autocomplete="off">
+        <label class="field">
+          <span class="label">nickname</span>
+          <input id="name" maxlength="16" placeholder="your_name" autocomplete="off" spellcheck="false" required>
+        </label>
+        <button type="submit" class="btn-fire" id="join-btn">Join the game &nbsp;→</button>
+      </form>
+      <p id="join-error" class="error abs"></p>
+    </section>
+
+    <!-- 2. Lobi -->
+    <section id="screen-lobby" class="screen">
+      <div class="potato" id="lobby-potato"></div>
+      <h2 class="big-title grad-text abs" id="lobby-title">You're in!</h2>
+      <p class="waiting abs"><span class="dot"></span>Waiting for the host to light the fuse</p>
+      <div class="chip-count abs" id="lobby-count">PLAYERS 1/4</div>
+      <p class="list-head abs">PLAYERS</p>
+      <ul id="lobby-list" class="players"></ul>
+    </section>
+
+    <!-- 3. Držiš krompir: pitanje -->
+    <section id="screen-question" class="screen">
+      <div class="qbox gborder abs" id="qbox">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="tab" id="q-tab">Question.kt</span>
+        <span class="onyou grad-text">It's on you!</span>
+        <p id="q-text" class="question"></p>
+      </div>
+      <div class="move-bar" id="q-bar" aria-hidden="true"><i></i></div>
+      <div class="heat-glow abs"></div>
+      <div class="potato" id="q-potato"></div>
+      <div id="q-options" class="options"></div>
+      <p class="tries abs" id="strikes"></p>
+      <p class="qhint abs" id="q-hint"></p>
+    </section>
+
+    <!-- 4. Bacanje: prevuci krompir -->
+    <section id="screen-throw" class="screen">
+      <svg id="arc" viewBox="0 0 844 390" aria-hidden="true">
+        <path d="M122 340A300 250 0 0 1 722 340" class="arc-guide"/>
+        <g id="trail"></g>
+      </svg>
+      <h2 class="ttl grad-text abs">Correct! Throw it!</h2>
+      <p class="instr abs">Swipe the potato toward a player</p>
+      <div class="move-bar" id="t-bar" aria-hidden="true"><i></i></div>
+      <div id="throw-list"></div>
+      <div class="me-av abs" id="me-avatar"></div>
+      <p class="me-name abs">You</p>
+      <div class="potato" id="throw-potato"></div>
+      <p class="release abs">flick to throw</p>
+    </section>
+
+    <!-- 5. Neko drugi drži krompir -->
+    <section id="screen-watch" class="screen">
+      <div class="potato" id="watch-potato"></div>
+      <p class="label abs watch-label">The flame is with</p>
+      <h2 id="holder-name" class="big-title grad-text abs"></h2>
+      <p class="list-head abs">PLAYERS</p>
+      <ul id="alive-list" class="players"></ul>
+    </section>
+
+    <!-- 6. Ispao si -->
+    <section id="screen-out" class="screen">
+      <div class="shadow abs"></div>
+      <div class="potato" data-static="burned" id="out-potato"></div>
+      <div class="col-right">
+        <p class="kicker" id="out-kicker">BOOM!</p>
+        <h2 id="out-title" class="grad-text">You got burned!</h2>
+        <p class="sub">Watch the big screen to see who survives</p>
+        <p class="label still">STILL IN THE GAME</p>
+        <div class="chips" id="out-chips"></div>
+      </div>
+    </section>
+
+    <!-- 7. Kraj igre -->
+    <section id="screen-over" class="screen">
+      <div class="confetti" id="confetti"></div>
+      <div class="wglow abs"></div>
+      <div class="potato" data-static="happy" id="over-potato"></div>
+      <div class="col-win">
+        <p class="kicker" id="over-kicker">WINNER</p>
+        <h2 id="over-title" class="grad-text"></h2>
+        <p id="over-sub" class="sub"></p>
+        <div class="ticket" id="prize-ticket">
+          <svg viewBox="0 0 300 104" aria-hidden="true"><rect x="1" y="1" width="298" height="102" rx="18" fill="#222227" stroke="url(#g-line)" stroke-width="2" stroke-dasharray="8 6"/></svg>
+          <span class="label">PRIZE CODE</span>
+          <p id="prize-code" class="prize grad-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>FLAMING POTATO</span>
+      <span id="conn" class="conn">connecting…</span>
+    </footer>
+  </main>
+
+  <div id="rotate"><div><div class="rot-icon">↻</div><p>Rotate your phone to landscape</p><p class="label">tap to continue anyway</p></div></div>
+
+  <script type="module" src="/src/phone.ts"></script>
+</body>
+</html>

@@ -2,18 +2,25 @@
 
 Igra za štand: igrači se telefonom povezuju na sesiju koja se prikazuje na centralnom laptopu.
 Ko drži krompirić mora tačno da odgovori na pitanje o JetBrains IDE-u da bi ga bacio dalje.
-Kad istekne runda, ko ga drži — ispada. Poslednji preostali dobija nagradu.
+Kad fitilj izgori, ko ga drži — ispada. Poslednji preostali dobija nagradu.
 
 ## Pravila (dogovoreno — ne menjati bez dogovora tima)
 
 - **2–4 igrača**, jedna soba, sve u memoriji (nema baze).
-- **Runda traje tačno 30 s.** Kad istekne, holder ispada. Runde se ponavljaju dok ne ostane 1 → igra traje najviše 90 s.
+- **Skriveni fitilj:** runda traje nasumično **25–35 s** i to trajanje se **nikad ne šalje** telefonima.
+  Umesto tajmera, krompirić pokazuje koliko je vruć: `heat` 0–3 (pragovi ~40/70/88 % fitilja, ±6 %), a poslednju sekundu `cracking`.
+  Kad fitilj izgori, holder ispada (`game:eliminated`, reason `boom`).
 - Na početku runde krompirić dobija **nasumičan** živ igrač.
-- Pitanje ima **4 ponuđena odgovora**. Pogrešan odgovor → **odmah novo pitanje** (fitilj gori dalje).
-- Posle tačnog odgovora holder **bira kome baca — bilo kome živom**, uključujući i onoga od koga je dobio.
+- Pitanje ima **4 ponuđena odgovora**, rok za odgovor je **5 s** (istek = pogrešan odgovor).
+  Pogrešan odgovor → **odmah novo, drugačije pitanje** (fitilj gori dalje); pitanja se u partiji ne ponavljaju dok ima novih.
+- **2 greške zaredom** (sa istim krompirićem) → igrač ispada (reason `wrong`). Tačan odgovor i svaki novi krompirić resetuju brojač.
+  Fitilj gori dalje, a krompirić posle 1,2 s dobija nasumičan živ igrač.
+- Posle tačnog odgovora holder ima **3 s da baci — bilo kome živom**, uključujući i onoga od koga je dobio.
+  Ako ne baci, server baca nasumičnoj validnoj meti (`game:thrown` sa `auto: true`).
+- Na telefonu se baca **zamahom prsta** (swipe/fling) ka igraču, ne klikom; rokovi su tanke trake, ne brojevi.
 - **Ne sme se baciti igraču koji nije povezan.** Holder nikad ne sme ostati bez mete: ako niko drugi nije povezan — sme bilo kome živom.
 - Server računa dozvoljene mete i šalje ih u `game:state` kao `validTargets` — frontend ih samo prikazuje, ostale posivi.
-- Prekid veze: igrač se vraća preko tokena (localStorage). Fitilj za to vreme gori.
+- Prekid veze: igrač se vraća preko tokena (localStorage). Fitilj i rokovi za to vreme teku (holder bez veze posle 2 isteka roka ispada).
 - **Lobi:** igrač koji je bez veze duže od 20 s gubi mesto (dobija `player:removed`). Na startu se izbacuju svi koji nisu povezani.
 - Pobednik: kratak `winCode` se prikazuje i na telefonu i na laptopu — osoba na štandu upoređuje.
 
@@ -35,7 +42,8 @@ Jedini izvor istine za socket događaje i tipove. Frontend ga importuje direktno
 - Konekcija: `io(url, { auth: { role: 'host', hostKey } })` ili `{ role: 'player', token }`.
 - Server **šalje celo stanje** (`game:state`) posle svake promene — klijent samo prikazuje, ne računa logiku.
 - Tačan odgovor **nikad** ne ide klijentu (`QuestionDTO` nema `answer`).
-- Odbrojavanje: `roundEndsAt` + `serverNow` (korekcija razlike satova telefona i servera).
+- Rok za trenutni korak holdera: `stepEndsAt` + `stepMs` + `serverNow` (korekcija razlike satova telefona i servera).
+  Kraj fitilja se ne šalje — samo `heat` i `cracking`.
 - Sve akcije klijenta vraćaju `Ack`: `{ ok: true, ... }` ili `{ ok: false, error: ErrorCode }`.
 
 ## Format pitanja (content/questions.json)
@@ -55,9 +63,10 @@ Jedini izvor istine za socket događaje i tipove. Frontend ga importuje direktno
 npm install
 cp .env.example .env     # postavi HOST_KEY
 npm run dev              # server na http://localhost:3000 (auto-restart)
+npm run dev:client       # Vite na http://localhost:5173 (telefon /, laptop /host.html?key=...), socket ide na :3000
 npm test                 # testovi (vitest)
-npm run typecheck
-npm run build && npm start   # produkcija (Render)
+npm run typecheck        # server + client
+npm run build && npm start   # produkcija (Render): server + client/dist
 ```
 
 ## Botovi (samo za testiranje)
@@ -79,7 +88,7 @@ Posle `host:reset` botovi se sami vraćaju u lobi.
 
 `render.yaml` — jedan web servis, region Frankfurt. `HOST_KEY` se unosi u dashboard-u.
 Server servira i frontend iz `client/dist` (`/` = telefon, `/host` = laptop → `host.html`).
-Kad frontend bude imao build, dodati ga u `buildCommand`.
+`npm run build` gradi i server i frontend (Vite → `client/dist`), pa postojeći `buildCommand` pokriva oba.
 Besplatan plan se uspava posle ~15 min neaktivnosti — na dan događaja preći na plaćeni.
 
 ## Konvencije
