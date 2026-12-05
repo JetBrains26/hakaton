@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GAME_RULES, type QuestionDTO } from '../../shared/events.js';
-import { Game, type Clock, type GameListener } from '../src/game/Game.js';
+import { Game, LOBBY_DISCONNECT_MS, type Clock, type GameListener } from '../src/game/Game.js';
 import type { Question } from '../src/questions.js';
 
 // ───────────────────────── Pomoćno ─────────────────────────
@@ -110,6 +110,59 @@ describe('lobi', () => {
     const { game } = setup({ players: 2 });
     game.start();
     expect(game.join('Kasni')).toEqual({ ok: false, error: 'GAME_IN_PROGRESS' });
+  });
+
+  it('igrač bez veze u lobiju gubi mesto posle 20 s', () => {
+    const { game, clock, ids, log, state } = setup({ players: 4 });
+    game.setConnected(ids[1]!, false);
+    clock.advance(LOBBY_DISCONNECT_MS - 1);
+    expect(state().players).toHaveLength(4);
+    clock.advance(1);
+    expect(state().players.map((p) => p.id)).toEqual([ids[0], ids[2], ids[3]]);
+    expect(log.removed).toEqual([ids[1]]);
+    expect(game.join('Novi').ok).toBe(true); // mesto je oslobođeno
+  });
+
+  it('ako se vrati na vreme, ostaje u lobiju', () => {
+    const { game, clock, ids, log, state } = setup({ players: 2 });
+    game.setConnected(ids[1]!, false);
+    clock.advance(LOBBY_DISCONNECT_MS - 1000);
+    game.setConnected(ids[1]!, true);
+    clock.advance(LOBBY_DISCONNECT_MS * 2);
+    expect(state().players).toHaveLength(2);
+    expect(log.removed).toEqual([]);
+  });
+
+  it('start izbacuje igrače bez veze pre prve runde', () => {
+    const { game, ids, log, state } = setup({ players: 3 });
+    game.setConnected(ids[2]!, false);
+    expect(game.start()).toEqual({ ok: true });
+    expect(log.removed).toEqual([ids[2]]);
+    expect(state().players.map((p) => p.id)).toEqual([ids[0], ids[1]]);
+  });
+
+  it('start ne kreće ako posle izbacivanja ostane manje od 2', () => {
+    const { game, ids, state } = setup({ players: 2 });
+    game.setConnected(ids[1]!, false);
+    expect(game.start()).toEqual({ ok: false, error: 'NOT_ENOUGH_PLAYERS' });
+    expect(state().phase).toBe('lobby');
+  });
+
+  it('posle starta prekid veze NE izbacuje igrača (fitilj odlučuje)', () => {
+    const { game, clock, ids, state } = setup({ players: 3 });
+    game.start();
+    game.setConnected(ids[1]!, false);
+    clock.advance(LOBBY_DISCONNECT_MS + 1);
+    expect(state().players).toHaveLength(3);
+  });
+
+  it('tajmer iz lobija ne preživi start (igrač koji ode tik pre starta pa se vrati)', () => {
+    const { game, clock, ids, log } = setup({ players: 3 });
+    game.setConnected(ids[0]!, false);
+    game.setConnected(ids[0]!, true);
+    game.start();
+    expect(clock.pending).toBe(1); // samo tajmer runde
+    expect(log.removed).toEqual([]);
   });
 
   it('token vraća istog igrača', () => {

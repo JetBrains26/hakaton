@@ -47,11 +47,16 @@ interface Player {
   connected: boolean;
 }
 
+/** Koliko dugo igrač sme da bude bez veze u lobiju pre nego što ga server izbaci (oslobađa mesto). */
+export const LOBBY_DISCONNECT_MS = 20_000;
+
 export interface GameOptions {
   questions: Question[];
   listener: GameListener;
   clock?: Clock;
   random?: () => number;
+  /** Za testove; podrazumevano LOBBY_DISCONNECT_MS. */
+  lobbyDisconnectMs?: number;
 }
 
 export class Game {
@@ -59,6 +64,7 @@ export class Game {
   private readonly listener: GameListener;
   private readonly clock: Clock;
   private readonly random: () => number;
+  private readonly lobbyDisconnectMs: number;
 
   private phase: GamePhase = 'lobby';
   private players: Player[] = [];
@@ -74,12 +80,15 @@ export class Game {
   /** Id-jevi pitanja već postavljenih u ovoj partiji — ne ponavljaju se. */
   private usedQuestionIds = new Set<string>();
   private timer: unknown = null;
+  /** Tajmeri za izbacivanje igrača koji su u lobiju bez veze (playerId → handle). */
+  private lobbyTimers = new Map<string, unknown>();
 
   constructor(opts: GameOptions) {
     this.questions = opts.questions;
     this.listener = opts.listener;
     this.clock = opts.clock ?? realClock;
     this.random = opts.random ?? Math.random;
+    this.lobbyDisconnectMs = opts.lobbyDisconnectMs ?? LOBBY_DISCONNECT_MS;
   }
 
   // ───────────────────────── Lobi i konekcije ─────────────────────────
@@ -104,30 +113,62 @@ export class Game {
     return this.players.find((p) => p.token === token)?.id ?? null;
   }
 
-  setConnected(playerId: string, connected: boolean): void {
+  /** Vraća true ako se stanje promenilo (tada je holderu već ponovo poslato pitanje, ako ga ima). */
+  setConnected(playerId: string, connected: boolean): boolean {
     const p = this.findPlayer(playerId);
-    if (!p || p.connected === connected) return;
+    if (!p || p.connected === connected) return false;
     p.connected = connected;
+
+    if (this.phase === 'lobby') {
+      // U lobiju: ko ode i ne vrati se za lobbyDisconnectMs, gubi mesto (ima ih samo 4).
+      if (connected) this.cancelLobbyTimer(playerId);
+      else this.lobbyTimers.set(playerId, this.clock.setTimeout(() => this.dropFromLobby(playerId), this.lobbyDisconnectMs));
+    }
+
     this.listener.stateChanged();
     // Ako se holder vratio dok odgovara, ponovo mu pošalji pitanje.
     if (connected && playerId === this.holderId && this.holderStep === 'answering' && this.currentQuestion) {
       this.listener.question(playerId, toDTO(this.currentQuestion));
     }
+    return true;
   }
 
   kick(playerId: string): Result {
     if (this.phase !== 'lobby') return { ok: false, error: 'GAME_IN_PROGRESS' };
-    const idx = this.players.findIndex((p) => p.id === playerId);
-    if (idx === -1) return { ok: false, error: 'INVALID_TARGET' };
-    this.players.splice(idx, 1);
-    this.listener.removed(playerId);
-    this.listener.stateChanged();
+    if (!this.findPlayer(playerId)) return { ok: false, error: 'INVALID_TARGET' };
+    this.removePlayers([playerId]);
     return { ok: true };
+  }
+
+  private dropFromLobby(playerId: string): void {
+    this.lobbyTimers.delete(playerId);
+    const p = this.findPlayer(playerId);
+    if (this.phase === 'lobby' && p && !p.connected) this.removePlayers([playerId]);
+  }
+
+  /** Uklanja igrače iz lobija, obaveštava ih (player:removed) i šalje novo stanje. */
+  private removePlayers(ids: string[]): void {
+    if (ids.length === 0) return;
+    ids.forEach((id) => this.cancelLobbyTimer(id));
+    this.players = this.players.filter((p) => !ids.includes(p.id));
+    ids.forEach((id) => this.listener.removed(id));
+    this.listener.stateChanged();
+  }
+
+  private cancelLobbyTimer(playerId: string): void {
+    const t = this.lobbyTimers.get(playerId);
+    if (t !== undefined) this.clock.clearTimeout(t);
+    this.lobbyTimers.delete(playerId);
+  }
+
+  private clearLobbyTimers(): void {
+    for (const id of [...this.lobbyTimers.keys()]) this.cancelLobbyTimer(id);
   }
 
   /** Nova partija: briše sve igrače i vraća se u lobi. */
   reset(): void {
     this.clearTimer();
+    this.clearLobbyTimers();
     const removed = this.players.map((p) => p.id);
     this.phase = 'lobby';
     this.players = [];
@@ -147,7 +188,10 @@ export class Game {
 
   start(): Result {
     if (this.phase !== 'lobby') return { ok: false, error: 'GAME_IN_PROGRESS' };
+    // Ko nije povezan u trenutku starta, ne ulazi u igru (inače bi sigurno ispao u prvoj rundi).
+    this.removePlayers(this.players.filter((p) => !p.connected).map((p) => p.id));
     if (this.players.length < GAME_RULES.MIN_PLAYERS) return { ok: false, error: 'NOT_ENOUGH_PLAYERS' };
+    this.clearLobbyTimers();
     this.round = 0;
     this.usedQuestionIds.clear();
     this.startRound();
@@ -279,6 +323,7 @@ export class Game {
 
   dispose(): void {
     this.clearTimer();
+    this.clearLobbyTimers();
   }
 
   // ───────────────────────── Pomoćne ─────────────────────────

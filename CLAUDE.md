@@ -14,6 +14,7 @@ Kad istekne runda, ko ga drži — ispada. Poslednji preostali dobija nagradu.
 - **Ne sme se baciti igraču koji nije povezan.** Holder nikad ne sme ostati bez mete: ako niko drugi nije povezan — sme bilo kome živom.
 - Server računa dozvoljene mete i šalje ih u `game:state` kao `validTargets` — frontend ih samo prikazuje, ostale posivi.
 - Prekid veze: igrač se vraća preko tokena (localStorage). Fitilj za to vreme gori.
+- **Lobi:** igrač koji je bez veze duže od 20 s gubi mesto (dobija `player:removed`). Na startu se izbacuju svi koji nisu povezani.
 - Pobednik: kratak `winCode` se prikazuje i na telefonu i na laptopu — osoba na štandu upoređuje.
 
 ## Tim i vlasništvo foldera
@@ -85,5 +86,7 @@ Besplatan plan se uspava posle ~15 min neaktivnosti — na dan događaja preći 
 
 - TypeScript strict, ESM (`import ... from './x.js'` — sa `.js` ekstenzijom).
 - `Game.ts` je čista logika bez socket.io; vreme (`Clock`) i nasumičnost (`random`) se ubacuju — testovi koriste lažni sat.
-- Socket handleri su u `server/src/index.ts`, omotani u `safe()` — greška ne sme da obori server usred partije.
+- Server se sklapa u `server/src/app.ts` (`createGameServer`), a `index.ts` ga samo pokreće — tako testovi podižu pravi server.
+- Socket handleri su u `app.ts`, omotani u `safe()` — greška ne sme da obori server usred partije.
+- Testovi: `game.test.ts` (logika, lažni sat) i `socket.test.ts` (pravi server + socket.io klijenti).
 - Commit poruke i komentari na srpskom su u redu.
