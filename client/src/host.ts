@@ -1,6 +1,7 @@
 // Flaming Potato: ekran laptopa na štandu (/host?key=...). Pokreće i resetuje partiju i prikazuje tok igre.
 import './styles/base.css';
 import './styles/host.css';
+import QRCode from 'qrcode';
 import { GAME_RULES, type PublicGameState } from '../../shared/events';
 import { connect, ServerClock } from './net';
 import { $, avatar, mountOverlays, mountPotatoes, runBar, setHeat, showBoom, toast } from './ui';
@@ -12,6 +13,21 @@ const hostKey = new URLSearchParams(location.search).get('key') ?? '';
 const clock = new ServerClock();
 let S: PublicGameState | null = null;
 let stepKey = '';
+let qrUrl = '';
+
+function renderJoinQr(): void {
+  const joinUrl = new URL('/', location.origin).href;
+  if (joinUrl === qrUrl) return;
+  qrUrl = joinUrl;
+
+  void QRCode.toCanvas($<HTMLCanvasElement>('join-qr'), joinUrl, {
+    width: 184,
+    margin: 1,
+    color: { dark: '#19191C', light: '#FFFFFF' },
+  }).catch(() => {
+    $('qr-error').textContent = 'Could not create the QR code. Open the address above on your phone.';
+  });
+}
 
 function show(view: 'key' | 'lobby' | 'game' | 'over'): void {
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
@@ -48,6 +64,7 @@ function render(): void {
 
   if (S.phase === 'lobby') {
     $('join-url').textContent = location.host;
+    renderJoinQr();
     $('lobby-count').textContent = `${S.players.length}/${GAME_RULES.MAX_PLAYERS}`;
     const list = $('lobby-list');
     list.innerHTML = '';
