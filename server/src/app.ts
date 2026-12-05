@@ -81,7 +81,7 @@ export function createGameServer(opts: AppOptions): GameServer {
 
   const httpServer = createServer(app);
   const io: GameIO = new Server(httpServer, {
-    // Telefoni često kratko gube vezu (zaključan ekran, prelazak Wi-Fi ↔ 4G).
+    // Telefoni često kratko gube vezu (zaključan ekran, prelazak između Wi-Fi i 4G).
     pingInterval: 5_000,
     pingTimeout: 5_000,
     // Frontend u razvoju (npr. Vite na localhost:5173 ili telefon na istoj Wi-Fi mreži)

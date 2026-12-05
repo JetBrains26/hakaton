@@ -42,7 +42,7 @@ function playerRow(p: PublicGameState['players'][number], withKick: boolean): HT
   if (!p.alive) li.classList.add('out');
   if (p.id === S?.holderId) {
     li.classList.add('holder-row');
-    li.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: '🔥 has it' }));
+    li.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'has the potato' }));
   } else if (!p.alive) {
     li.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'burned' }));
   }

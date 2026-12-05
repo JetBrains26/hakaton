@@ -47,7 +47,7 @@ function renderPlayerList(state: PublicGameState): string {
 
     return `<li class="player-row${isHolder ? ' is-holder' : ''}${!player.alive ? ' is-eliminated' : ''}">
       <span class="player-number">${String(index + 1).padStart(2, '0')}</span>
-      <span class="player-avatar" aria-hidden="true">${isWinner ? '★' : isHolder ? '🥔' : '●'}</span>
+      <span class="player-avatar" aria-hidden="true">${isWinner ? 'W' : isHolder ? 'K' : String(index + 1)}</span>
       <span class="player-details"><span class="player-name">${escapeHtml(player.name)}${isHolder ? '<span class="holder-tag">KROMPIR</span>' : ''}</span><span class="player-status ${statusClass}">${status}</span></span>
       ${action}
     </li>`;
@@ -58,7 +58,7 @@ function renderGamePanel(state: PublicGameState): string {
   if (state.phase === 'finished' && state.winner) {
     return `<section class="game-panel finished-panel">
       <span class="eyebrow">POBEDNIK</span>
-      <div class="winner-icon" aria-hidden="true">🏆</div>
+      <div class="winner-icon" aria-hidden="true">WIN</div>
       <h2>${escapeHtml(state.winner.name)}</h2>
       <p>Čestitamo — ostao si poslednji u igri.</p>
       <div class="win-code"><span>KOD ZA PROVERU</span><strong>${escapeHtml(state.winner.winCode)}</strong></div>
@@ -83,7 +83,7 @@ function renderGamePanel(state: PublicGameState): string {
     const eliminated = state.players.find(({ id }) => id === state.holderId);
     return `<section class="game-panel exploded-panel">
       <span class="eyebrow">KRAJ RUNDE ${state.round}</span>
-      <div class="winner-icon" aria-hidden="true">💥</div>
+      <div class="winner-icon" aria-hidden="true">OUT</div>
       <h2>${eliminated ? `${escapeHtml(eliminated.name)} je ispao` : 'Runda je završena'}</h2>
       <p>Sledeća runda počinje uskoro.</p>
       <button class="button button-secondary" data-action="reset">Resetuj partiju</button>
@@ -94,7 +94,7 @@ function renderGamePanel(state: PublicGameState): string {
   const canStart = readyPlayers >= GAME_RULES.MIN_PLAYERS;
   return `<section class="game-panel lobby-panel">
     <span class="eyebrow">SESIJA JE SPREMNA</span>
-    <div class="potato-icon" aria-hidden="true">🥔</div>
+    <div class="potato-icon" aria-hidden="true">POTATO</div>
     <h2>Ko će zadržati krompir?</h2>
     <p>Potrebna su najmanje ${GAME_RULES.MIN_PLAYERS} povezana igrača. Pokreni partiju kada su svi spremni.</p>
     <div class="lobby-facts"><span>Trajanje runde</span><strong>30 sekundi</strong></div>
@@ -109,7 +109,7 @@ export function renderHost(
   notice: string,
 ): string {
   const header = `<header class="topbar">
-    <a class="brand" href="/host" aria-label="Vrući krompir — početak"><span class="brand-mark">🥔</span><span>VRUĆI <strong>KROMPIR</strong></span></a>
+    <a class="brand" href="/host" aria-label="Vrući krompir — početak"><span class="brand-mark">K</span><span>VRUĆI <strong>KROMPIR</strong></span></a>
     <div class="connection-pill ${connection}"><span class="connection-dot"></span>${connectionLabel(connection)}</div>
   </header>`;
 

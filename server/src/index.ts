@@ -10,7 +10,7 @@ const PORT = Number(process.env.PORT ?? 3000);
 const HOST_KEY = process.env.HOST_KEY ?? '';
 const ROOT = process.cwd();
 
-if (!HOST_KEY) console.warn('⚠️  HOST_KEY nije postavljen — host stranica neće moći da se poveže. Vidi .env.example');
+if (!HOST_KEY) console.warn('Upozorenje: HOST_KEY nije postavljen — host stranica neće moći da se poveže. Vidi .env.example');
 
 const { httpServer } = createGameServer({
   hostKey: HOST_KEY,
@@ -19,5 +19,5 @@ const { httpServer } = createGameServer({
 });
 
 httpServer.listen(PORT, () => {
-  console.log(`🥔 Vrući krompirić server na http://localhost:${PORT}`);
+  console.log(`Vrući krompirić server na http://localhost:${PORT}`);
 });

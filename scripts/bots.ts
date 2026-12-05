@@ -81,14 +81,14 @@ class Bot {
     s.on('connect', () => {
       if (!this.id) void this.join();
     });
-    s.on('connect_error', (e) => log(this.name, `❌ ne mogu da se povežem: ${e.message}`));
+    s.on('connect_error', (e) => log(this.name, `Greška veze: ${e.message}`));
     s.on('player:question', (q) => this.onQuestion(q));
     s.on('player:missed', ({ reason }) => {
-      if (reason === 'timeout') log(this.name, '⏱ istekao rok za odgovor');
+      if (reason === 'timeout') log(this.name, 'Istekao rok za odgovor');
     });
     s.on('game:state', (st) => this.onState(st));
     s.on('player:removed', () => {
-      log(this.name, '👋 izbačen (reset) — vraćam se u lobi');
+      log(this.name, 'Izbačen (reset) — vraćam se u lobi');
       this.id = null;
       this.token = undefined;
       this.cancel();
@@ -102,15 +102,15 @@ class Bot {
     if (res.ok) {
       this.id = res.playerId;
       this.token = res.token;
-      log(this.name, '✅ u lobiju');
+      log(this.name, 'U lobiju');
     } else if (res.error === 'NAME_TAKEN' && attempt < 5) {
       this.name = `${this.baseName}-${Math.floor(Math.random() * 100)}`;
       return this.join(attempt + 1);
     } else if (res.error === 'GAME_IN_PROGRESS') {
-      log(this.name, '⏳ partija u toku — probam ponovo za 5 s');
+      log(this.name, 'Partija je u toku — probaću ponovo za 5 s');
       setTimeout(() => void this.join(attempt), 5000);
     } else {
-      log(this.name, `❌ prijava odbijena: ${res.error}`);
+      log(this.name, `Prijava odbijena: ${res.error}`);
     }
   }
 
@@ -121,7 +121,7 @@ class Bot {
     const choice = knows ? correctIdx : pick([0, 1, 2, 3].filter((i) => i !== correctIdx));
     this.timer = setTimeout(async () => {
       const res = await this.socket.emitWithAck('player:answer', { questionId: q.id, choice });
-      if (res.ok) log(this.name, res.correct ? `✔ tačno: ${q.text}` : `✘ pogrešno: ${q.text}`);
+      if (res.ok) log(this.name, res.correct ? `Tačno: ${q.text}` : `Pogrešno: ${q.text}`);
     }, rand(1200, 4600)); // rok je GAME_RULES.ANSWER_MS (9 s); spori botovi (--speed < 1) ponekad zakasne
   }
 
@@ -133,7 +133,7 @@ class Bot {
       this.throwScheduled = false;
       // Više ne drži krompirić (eksplozija, kraj) — otkaži zakazani odgovor.
       if (st.holderId !== this.id) this.cancel();
-      if (st.phase === 'finished' && st.winner?.playerId === this.id) log(this.name, `🏆 POBEDA! kod: ${st.winner.winCode}`);
+      if (st.phase === 'finished' && st.winner?.playerId === this.id) log(this.name, `POBEDA! kod: ${st.winner.winCode}`);
       return;
     }
     if (this.throwScheduled || st.validTargets.length === 0) return;
@@ -141,7 +141,7 @@ class Bot {
     this.timer = setTimeout(async () => {
       const target = pick(st.validTargets);
       const res = await this.socket.emitWithAck('player:throw', { targetId: target });
-      if (res.ok) log(this.name, `🥔 → ${this.names.get(target) ?? target}`);
+      if (res.ok) log(this.name, `Bacio krompir na ${this.names.get(target) ?? target}`);
       else this.throwScheduled = false;
     }, rand(500, 1800)); // rok za bacanje je 3 s (GAME_RULES.THROW_MS)
   }
@@ -165,24 +165,24 @@ function runHost(): ClientSocket {
   let resetting = false;
   const names = new Map<string, string>();
 
-  host.on('connect_error', (e) => log('HOST', `❌ ${e.message === 'UNAUTHORIZED' ? 'pogrešan HOST_KEY' : e.message}`));
+  host.on('connect_error', (e) => log('HOST', `Greška: ${e.message === 'UNAUTHORIZED' ? 'pogrešan HOST_KEY' : e.message}`));
   host.on('game:eliminated', ({ playerId, round, reason }) =>
-    log('HOST', `${reason === 'boom' ? '💥' : '✘'.repeat(GAME_RULES.MAX_WRONG)} runda ${round}: ispao ${names.get(playerId) ?? playerId} (${reason === 'boom' ? 'eksplozija' : `${GAME_RULES.MAX_WRONG} greške`})`),
+    log('HOST', `Runda ${round}: ispao ${names.get(playerId) ?? playerId} (${reason === 'boom' ? 'eksplozija' : `${GAME_RULES.MAX_WRONG} greške`})`),
   );
   host.on('game:thrown', ({ fromId, toId, auto }) => {
-    if (auto) log('HOST', `⏱ ${names.get(fromId) ?? fromId} nije bacio na vreme → ${names.get(toId) ?? toId}`);
+    if (auto) log('HOST', `Istekao rok: ${names.get(fromId) ?? fromId} nije bacio na vreme → ${names.get(toId) ?? toId}`);
   });
   host.on('game:state', async (st) => {
     for (const p of st.players) names.set(p.id, p.name);
     if (st.phase === 'lobby' && !starting && st.players.length >= COUNT) {
       starting = true;
-      log('HOST', `▶ start (${st.players.map((p) => p.name).join(', ')})`);
+      log('HOST', `Start (${st.players.map((p) => p.name).join(', ')})`);
       const res = await host.emitWithAck('host:start');
       if (!res.ok) log('HOST', `start odbijen: ${res.error}`);
       starting = false;
     }
     if (st.phase === 'finished' && st.winner) {
-      log('HOST', `🏁 pobednik: ${st.winner.name} (${st.winner.winCode})`);
+      log('HOST', `Pobednik: ${st.winner.name} (${st.winner.winCode})`);
       if (opt.loop && !resetting) {
         resetting = true;
         setTimeout(async () => {
