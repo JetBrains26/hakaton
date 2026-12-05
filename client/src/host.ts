@@ -4,7 +4,7 @@ import './styles/host.css';
 import QRCode from 'qrcode';
 import { GAME_RULES, type PublicGameState } from '../../shared/events';
 import { connect, ServerClock } from './net';
-import { $, avatar, mountOverlays, mountPotatoes, runBar, setHeat, showBoom, toast } from './ui';
+import { $, avatar, mountOverlays, mountPotatoes, runBar, setHeat, showBoom, toast, WRONG_ANSWERS_TEXT } from './ui';
 
 mountPotatoes();
 mountOverlays();
@@ -141,7 +141,7 @@ socket.on('game:state', (state) => {
 });
 
 socket.on('game:eliminated', ({ playerId, reason }) => {
-  showBoom(reason === 'boom' ? `BOOM! ${nameOf(playerId)} is out!` : `${nameOf(playerId)} is out (two wrong answers)`, reason);
+  showBoom(reason === 'boom' ? `BOOM! ${nameOf(playerId)} is out!` : `${nameOf(playerId)} is out (${WRONG_ANSWERS_TEXT})`, reason);
 });
 
 socket.on('game:thrown', ({ fromId, toId, auto }) => {

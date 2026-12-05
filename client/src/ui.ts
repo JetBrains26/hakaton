@@ -1,6 +1,15 @@
 /** Zajednički vizuelni delovi telefona i laptopa: krompir, avatari, eksplozija, poruke, trake. */
+import { GAME_RULES } from '../../shared/events';
 
-export const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+/** "three wrong answers" — prati GAME_RULES.MAX_WRONG, da tekst ne zastari kad se pravilo promeni. */
+export const WRONG_ANSWERS_TEXT = `${NUMBER_WORDS[GAME_RULES.MAX_WRONG] ?? GAME_RULES.MAX_WRONG} wrong answers`;
+
+/** Isto, sa velikim početnim slovom: "Three wrong answers". */
+export const WRONG_ANSWERS_TITLE = WRONG_ANSWERS_TEXT[0]!.toUpperCase() + WRONG_ANSWERS_TEXT.slice(1);
+
+export const $ =<T extends HTMLElement = HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
   if (!el) throw new Error(`#${id} ne postoji`);
   return el as T;

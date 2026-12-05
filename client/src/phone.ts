@@ -4,7 +4,7 @@ import './styles/base.css';
 import './styles/phone.css';
 import { GAME_RULES, type Ack, type ErrorCode, type PublicGameState, type PublicPlayer, type QuestionDTO } from '../../shared/events';
 import { connect, ServerClock, store } from './net';
-import { $, avatar, freezeBar, mountOverlays, mountPotatoes, runBar, setHeat, showBoom, toast, vibrate } from './ui';
+import { $, avatar, freezeBar, mountOverlays, mountPotatoes, runBar, setHeat, showBoom, toast, vibrate, WRONG_ANSWERS_TEXT, WRONG_ANSWERS_TITLE } from './ui';
 
 const W = 844;
 const H = 390;
@@ -461,7 +461,7 @@ function canThrowAfterFail(): boolean {
 function renderOut(): void {
   const wrong = outReason === 'wrong';
   $('out-kicker').textContent = wrong ? 'OUT' : 'BOOM!';
-  $('out-title').textContent = wrong ? 'Two wrong answers!' : 'You got burned!';
+  $('out-title').textContent = wrong ? `${WRONG_ANSWERS_TITLE}!` : 'You got burned!';
   const chips = $('out-chips');
   chips.innerHTML = '';
   (S?.players ?? [])
@@ -590,7 +590,7 @@ socket.on('game:eliminated', ({ playerId, reason }) => {
   }
   hold = null;
   if (reason === 'boom') showBoom(isMe ? "BOOM! You're out!" : `BOOM! ${name} is out!`);
-  else showBoom(isMe ? 'Two wrong answers!' : `${name} is out (two wrong answers)`, 'wrong');
+  else showBoom(isMe ? `${WRONG_ANSWERS_TITLE}!` : `${name} is out (${WRONG_ANSWERS_TEXT})`, 'wrong');
 });
 
 socket.on('player:removed', () => {
