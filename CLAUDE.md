@@ -11,6 +11,8 @@ Kad istekne runda, ko ga drži — ispada. Poslednji preostali dobija nagradu.
 - Na početku runde krompirić dobija **nasumičan** živ igrač.
 - Pitanje ima **4 ponuđena odgovora**. Pogrešan odgovor → **odmah novo pitanje** (fitilj gori dalje).
 - Posle tačnog odgovora holder **bira kome baca**. Ne sme nazad onome od koga je dobio — **osim kad su ostala 2 igrača**.
+- **Ne sme se baciti igraču koji nije povezan.** Holder nikad ne sme ostati bez mete: ako je jedini povezan onaj od koga je dobio — sme nazad; ako niko drugi nije povezan — sme bilo kome živom.
+- Server računa dozvoljene mete i šalje ih u `game:state` kao `validTargets` — frontend ih samo prikazuje, ostale posivi.
 - Prekid veze: igrač se vraća preko tokena (localStorage). Fitilj za to vreme gori.
 - Pobednik: kratak `winCode` se prikazuje i na telefonu i na laptopu — osoba na štandu upoređuje.
 

@@ -185,10 +185,18 @@ export class Game {
     return { ok: true };
   }
 
-  /** Kome holder sme da baci: živi, ne on sam, ne onaj od koga je dobio (osim kad su ostala 2). */
+  /**
+   * Kome holder sme da baci: živ, ne on sam, povezan, i ne onaj od koga je dobio (osim kad su ostala 2).
+   * Holder nikad ne sme ostati bez mete (to bi bila sigurna eksplozija bez njegove krivice), pa redom popuštamo:
+   *   1. povezani, bez vraćanja
+   *   2. povezani, sa vraćanjem   (npr. 3 živa, a treći je bez veze)
+   *   3. svi živi                 (niko drugi nije povezan)
+   */
   validTargets(): string[] {
     const others = this.alivePlayers().filter((p) => p.id !== this.holderId);
-    const allowed = others.length > 1 ? others.filter((p) => p.id !== this.previousHolderId) : others;
+    const connected = others.filter((p) => p.connected);
+    const noBack = connected.filter((p) => p.id !== this.previousHolderId);
+    const allowed = noBack.length > 0 ? noBack : connected.length > 0 ? connected : others;
     return allowed.map((p) => p.id);
   }
 
@@ -260,6 +268,7 @@ export class Game {
       holderId: this.holderId,
       holderStep: this.holderStep,
       previousHolderId: this.previousHolderId,
+      validTargets: this.phase === 'playing' && this.holderStep === 'throwing' ? this.validTargets() : [],
       roundEndsAt: this.roundEndsAt,
       serverNow: this.clock.now(),
       winner: this.winner,

@@ -51,6 +51,11 @@ export interface PublicGameState {
   holderStep: HolderStep | null;
   /** Od koga je holder dobio krompirić — njemu ne sme da ga vrati (osim kad ostanu 2). */
   previousHolderId: string | null;
+  /**
+   * Kome holder SME da baci (računa server — frontend samo prikazuje, ostale posivi).
+   * Prazno van koraka 'throwing'. Pravila: živ, nije holder, povezan, nije previousHolderId (osim kad ostanu 2).
+   */
+  validTargets: string[];
   /** Kraj runde kao epoch ms (server vreme). Klijent računa odbrojavanje. */
   roundEndsAt: number | null;
   /** Server vreme u trenutku slanja — klijent koristi za korekciju sata. */

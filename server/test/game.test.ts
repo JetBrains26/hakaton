@@ -213,6 +213,50 @@ describe('runda', () => {
     expect(game.throwTo(ids[1]!, ids[0]!)).toEqual({ ok: true });
   });
 
+  it('ne sme igraču koji nije povezan', () => {
+    const { game, ids, answerCorrectly, state } = setup({ players: 3 });
+    game.start();
+    game.setConnected(ids[1]!, false);
+    answerCorrectly();
+    expect(state().validTargets).toEqual([ids[2]]);
+    expect(game.throwTo(ids[0]!, ids[1]!)).toEqual({ ok: false, error: 'INVALID_TARGET' });
+    expect(game.throwTo(ids[0]!, ids[2]!)).toEqual({ ok: true });
+  });
+
+  it('kad se igrač vrati, ponovo je validna meta', () => {
+    const { game, ids, answerCorrectly, state } = setup({ players: 3 });
+    game.start();
+    game.setConnected(ids[1]!, false);
+    answerCorrectly();
+    game.setConnected(ids[1]!, true);
+    expect(state().validTargets).toEqual([ids[1], ids[2]]);
+  });
+
+  it('ako je jedini drugi povezan onaj od koga je dobio — sme nazad', () => {
+    const { game, ids, answerCorrectly } = setup({ players: 3 });
+    game.start();
+    answerCorrectly();
+    game.throwTo(ids[0]!, ids[1]!);
+    game.setConnected(ids[2]!, false);
+    answerCorrectly();
+    expect(game.validTargets()).toEqual([ids[0]]);
+  });
+
+  it('ako niko drugi nije povezan — sme bilo kome živom (holder nikad bez mete)', () => {
+    const { game, ids, answerCorrectly } = setup({ players: 3 });
+    game.start();
+    game.setConnected(ids[1]!, false);
+    game.setConnected(ids[2]!, false);
+    answerCorrectly();
+    expect(game.validTargets()).toEqual([ids[1], ids[2]]);
+  });
+
+  it('validTargets je prazan dok holder odgovara', () => {
+    const { game, state } = setup({ players: 3 });
+    game.start();
+    expect(state().validTargets).toEqual([]);
+  });
+
   it('pitanja se ne ponavljaju u partiji dok ima novih', () => {
     const { game, log, answerWrong } = setup({ players: 2, questions: 10, random: Math.random });
     game.start();
