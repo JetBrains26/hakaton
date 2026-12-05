@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vruci-krompiric
+    runtime: node
+    plan: free # na dan događaja prebaciti na starter (ne uspava se)
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST_KEY
+        sync: false # unosi se ručno u Render dashboard-u

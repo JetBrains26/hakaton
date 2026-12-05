@@ -1,0 +1,36 @@
+# Zavisnosti
+node_modules/
+
+# Build izlaz
+dist/
+build/
+.cache/
+
+# Okruženje i tajne
+.env
+.env.*
+!.env.example
+
+# Logovi
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testovi
+coverage/
+
+# IDE (WebStorm / VS Code)
+.idea/
+.vscode/
+*.iml
+
+# Claude Code lična podešavanja
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

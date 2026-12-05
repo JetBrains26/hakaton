@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q001",
+    "ide": "Svi JetBrains IDE",
+    "text": "Koja prečica otvara Search Everywhere?",
+    "choices": ["Double Shift", "Ctrl+E", "Alt+Enter", "Ctrl+B"],
+    "answer": 0,
+    "difficulty": 1
+  },
+  {
+    "id": "q002",
+    "ide": "Svi JetBrains IDE",
+    "text": "Koja prečica prikazuje Context Actions (quick-fix)?",
+    "choices": ["Ctrl+Space", "Alt+Enter", "Shift+F6", "Ctrl+Alt+L"],
+    "answer": 1,
+    "difficulty": 1
+  },
+  {
+    "id": "q003",
+    "ide": "Svi JetBrains IDE",
+    "text": "Koja prečica pokreće Rename refaktorisanje?",
+    "choices": ["F2", "Ctrl+R", "Shift+F6", "Alt+F7"],
+    "answer": 2,
+    "difficulty": 1
+  },
+  {
+    "id": "q004",
+    "ide": "Svi JetBrains IDE (Windows/Linux)",
+    "text": "Koja prečica formatira kod (Reformat Code)?",
+    "choices": ["Ctrl+Shift+F", "Ctrl+Alt+L", "Alt+Shift+F", "Ctrl+Alt+O"],
+    "answer": 1,
+    "difficulty": 2
+  },
+  {
+    "id": "q005",
+    "ide": "Svi JetBrains IDE (Windows/Linux)",
+    "text": "Koja prečica otvara listu nedavnih fajlova (Recent Files)?",
+    "choices": ["Ctrl+Tab", "Ctrl+Shift+N", "Ctrl+E", "Alt+1"],
+    "answer": 2,
+    "difficulty": 2
+  }
+]
