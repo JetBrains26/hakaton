@@ -13,5 +13,5 @@
     "sourceMap": true,
     "types": ["node"]
   },
-  "include": ["server/src/**/*.ts", "shared/**/*.ts"]
+  "include": ["server/src/**/*.ts", "shared/**/*.ts", "scripts/**/*.ts"]
 }

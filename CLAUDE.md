@@ -59,6 +59,21 @@ npm run typecheck
 npm run build && npm start   # produkcija (Render)
 ```
 
+## Botovi (samo za testiranje)
+
+`scripts/bots.ts` — lažni telefoni koji se povezuju kao pravi igrači, odgovaraju (ponekad pogrešno) i bacaju krompirić.
+Nisu deo servera; na događaju se ne pokreću.
+
+```bash
+npm run bots                                    # 3 bota na localhost:3000
+npm run bots -- --count 2                       # 2 bota, ti si treći sa telefona
+npm run bots -- --url https://vruci-krompiric.onrender.com
+npm run bots -- --start --key <HOST_KEY>        # botovi sami pokreću partiju
+npm run bots -- --start --loop --key <HOST_KEY> # partija za partijom (za rad na ekranu laptopa)
+npm run bots -- --speed 2 --accuracy 0.5        # brži / lošiji botovi
+```
+Posle `host:reset` botovi se sami vraćaju u lobi.
+
 ## Deploy (Render)
 
 `render.yaml` — jedan web servis, region Frankfurt. `HOST_KEY` se unosi u dashboard-u.
