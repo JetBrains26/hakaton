@@ -50,7 +50,7 @@ let scaleY = 1;
 function fit(): void {
   scaleX = innerWidth / W;
   scaleY = innerHeight / H;
-  $('stage').style.transform = `translate(-50%, -50%) scale(${scaleX}, ${scaleY})`;
+  $('stage').style.transform = `scale(${scaleX}, ${scaleY})`;
 }
 addEventListener('resize', fit);
 addEventListener('orientationchange', () => setTimeout(fit, 200));

@@ -2,8 +2,8 @@
 html, body { height: 100%; overflow: hidden; background: #0f0f11; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
 
 #stage {
-  position: fixed; left: 50%; top: 50%; width: 844px; height: 390px;
-  transform: translate(-50%, -50%); transform-origin: center;
+  position: fixed; left: 0; top: 0; width: 844px; height: 390px;
+  transform-origin: top left;
   background: var(--bg); overflow: hidden;
 }
 body.shaking #stage { animation: screen-shake .5s; }
