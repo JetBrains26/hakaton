@@ -76,13 +76,9 @@
       <div class="potato" id="watch-potato"></div>
       <p class="label abs watch-label">The flame is with</p>
       <h2 id="holder-name" class="big-title grad-text abs"></h2>
-      <div class="watch-mascots" aria-label="Junie and Kotlin mascots">
-        <div class="watch-mascot mascot-junie" role="img" aria-label="Junie, cheerful coding assistant">
-          <img src="/mascots/junie.png" alt="">
-        </div>
-        <div class="watch-mascot mascot-kotlin" role="img" aria-label="Kotlin logo">
-          <img src="/mascots/kotlin.png" alt="">
-        </div>
+      <div id="watch-fact" class="watch-fact abs" aria-live="polite" hidden>
+        <span id="watch-fact-name" class="watch-fact-name"></span>
+        <p id="watch-fact-text"></p>
       </div>
       <p class="list-head abs">PLAYERS</p>
       <ul id="alive-list" class="players"></ul>
@@ -123,6 +119,17 @@
       <span id="conn" class="conn">connecting…</span>
     </footer>
   </main>
+
+  <div id="mascot-overlay" aria-hidden="true">
+    <div class="watch-mascots" id="watch-mascots">
+      <div class="watch-mascot mascot-junie">
+        <img src="/mascots/junie-cutout.png" alt="">
+      </div>
+      <div class="watch-mascot mascot-kodee">
+        <img src="/mascots/kodee-cutout.png" alt="">
+      </div>
+    </div>
+  </div>
 
   <div id="rotate"><div><div class="rot-icon">↻</div><p>Rotate your phone to landscape</p><p class="label">tap to continue anyway</p></div></div>
 
