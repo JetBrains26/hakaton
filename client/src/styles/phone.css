@@ -1,15 +1,18 @@
 /* Telefon: prati Figma ekrane (844×390, landscape). Ceo UI je jedan "stage" koji se skalira da stane na ekran. */
-html, body { height: 100%; overflow: hidden; background: #0f0f11; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
+html, body { height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
+body {
+  background:
+    radial-gradient(ellipse 130% 115% at 48% 125%, #fc801d30 0%, #ff318c24 38%, #6b57ff18 68%, transparent 100%),
+    radial-gradient(ellipse 95% 120% at 0% 0%, #6b57ff24 0%, transparent 72%),
+    linear-gradient(110deg, #1d1b23 0%, #1d1b21 56%, #1a1a1f 100%);
+}
 
 #stage {
   position: fixed; left: 0; top: 0; width: 844px; height: 390px;
   transform-origin: top left;
-  background: var(--bg); overflow: hidden;
+  background: transparent; overflow: hidden;
 }
 body.shaking #stage { animation: screen-shake .5s; }
-.glow { position: absolute; border-radius: 50%; pointer-events: none; }
-.glow.g1 { left: -180px; top: -220px; width: 540px; height: 540px; background: radial-gradient(closest-side, #6b57ff38, transparent); }
-.glow.g2 { left: 520px; top: 140px; width: 520px; height: 520px; background: radial-gradient(closest-side, #ff318c26, transparent); }
 
 .screen { position: absolute; inset: 0; display: none; }
 .screen.active { display: block; animation: enter .35s cubic-bezier(.2,.9,.3,1.2); }
@@ -105,9 +108,6 @@ body.shaking #stage { animation: screen-shake .5s; }
 #q-bar { position: absolute; left: 32px; top: 134px; width: 780px; }
 #t-bar { position: absolute; left: 32px; top: 82px; width: 280px; }
 
-.heat-glow { left: 302px; top: 124px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(closest-side, #6b57ff40, transparent); transition: background .8s; }
-body[data-heat="1"] .heat-glow { background: radial-gradient(closest-side, #fc801d4d, transparent); }
-body[data-heat="2"] .heat-glow, body[data-heat="3"] .heat-glow { background: radial-gradient(closest-side, #ff318c5c, transparent); }
 #q-potato { left: 374px; top: 146px; width: 96px; }
 
 .opt {
