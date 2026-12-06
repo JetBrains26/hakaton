@@ -45,10 +45,12 @@ const me = (): PublicPlayer | undefined => S?.players.find((p) => p.id === myId)
 
 // ───────────────────────── Skaliranje: 844×390 stane na bilo koji ekran ─────────────────────────
 
-let scale = 1;
+let scaleX = 1;
+let scaleY = 1;
 function fit(): void {
-  scale = Math.min(innerWidth / W, innerHeight / H);
-  $('stage').style.transform = `translate(-50%, -50%) scale(${scale})`;
+  scaleX = innerWidth / W;
+  scaleY = innerHeight / H;
+  $('stage').style.transform = `translate(-50%, -50%) scale(${scaleX}, ${scaleY})`;
 }
 addEventListener('resize', fit);
 addEventListener('orientationchange', () => setTimeout(fit, 200));
@@ -315,7 +317,7 @@ function canThrow(): boolean {
 
 function stagePoint(e: PointerEvent): { x: number; y: number } {
   const r = $('stage').getBoundingClientRect();
-  return { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale };
+  return { x: (e.clientX - r.left) / scaleX, y: (e.clientY - r.top) / scaleY };
 }
 
 /** Smer zamaha: vektor iz poslednjeg dela pokreta (ne od početne do krajnje tačke). */
