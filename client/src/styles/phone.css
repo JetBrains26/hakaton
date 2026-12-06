@@ -7,18 +7,11 @@ body {
     linear-gradient(110deg, #1d1b23 0%, #1d1b21 56%, #1a1a1f 100%);
 }
 
-#stage,
-#mascot-overlay {
+#stage {
   position: fixed; left: 50%; top: 50%; width: 844px; height: 390px;
   transform-origin: center;
-}
-#stage {
   background: transparent; overflow: hidden;
 }
-#mascot-overlay {
-  display: none; z-index: 1; pointer-events: none;
-}
-body[data-screen="watch"] #mascot-overlay { display: block; }
 body.shaking #stage { animation: screen-shake .5s; }
 
 .screen { position: absolute; inset: 0; display: none; }
@@ -85,35 +78,6 @@ body.shaking #stage { animation: screen-shake .5s; }
 .players li.holder-row { border-color: var(--pink); box-shadow: 0 0 18px -4px var(--pink); }
 .watch-label { left: 48px; top: 180px; }
 #holder-name { left: 48px; top: 198px; width: 190px; white-space: nowrap; }
-.watch-fact {
-  left: 48px; top: 264px; width: 360px; min-height: 74px; padding: 11px 14px; box-sizing: border-box;
-  border: 1px solid var(--line); border-radius: 14px; background: #222227ef; box-shadow: 0 8px 26px #00000030;
-}
-.watch-fact[hidden] { display: none; }
-.watch-fact-name { display: block; margin-bottom: 5px; font: 800 10px var(--mono); color: var(--orange); letter-spacing: .1em; }
-.watch-fact p { margin: 0; font: 500 12px/1.4 var(--sans); color: #fff; }
-.watch-mascots { position: absolute; left: 258px; top: 42px; width: 164px; height: 174px; pointer-events: none; }
-.watch-mascot { position: absolute; inset: 0; display: grid; place-items: center; overflow: visible; opacity: 0; visibility: hidden; animation: mascot-switch 9s ease-in-out infinite; }
-.watch-mascot img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-.mascot-junie img { width: 164px; height: auto; }
-.mascot-kodee img { width: 156px; height: 156px; }
-@keyframes mascot-switch { 0%,44% { opacity: 1; visibility: visible; } 50%,94% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
-@keyframes mascot-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-#watch-mascots[data-character="junie"] .mascot-junie,
-#watch-mascots[data-character="kodee"] .mascot-kodee {
-  opacity: 1; visibility: visible; animation: mascot-bob 2.2s ease-in-out infinite;
-}
-#watch-mascots[data-character="junie"] .mascot-kodee,
-#watch-mascots[data-character="kodee"] .mascot-junie {
-  opacity: 0; visibility: hidden; animation: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .watch-mascot { animation: none; }
-  #watch-mascots[data-character="junie"] .mascot-junie,
-  #watch-mascots[data-character="kodee"] .mascot-kodee { opacity: 1; visibility: visible; }
-  #watch-mascots[data-character="junie"] .mascot-kodee,
-  #watch-mascots[data-character="kodee"] .mascot-junie { opacity: 0; visibility: hidden; }
-}
 
 /* ---------- 3. Pitanje ---------- */
 .qbox { left: 32px; top: 20px; width: 780px; height: 104px; border-radius: 20px; --fill: var(--box); }

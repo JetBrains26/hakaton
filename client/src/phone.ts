@@ -21,24 +21,6 @@ let S: PublicGameState | null = null;
 let myId: string | null = store.get(K_ID);
 const clock = new ServerClock();
 
-const WATCH_FACTS = [
-  'Kotlin su osmislili u JetBrainsu, a ime je dobio po ostrvu Kotlin kod Sankt Peterburga.',
-  'PyCharm je JetBrains IDE napravljen posebno za razvoj u Pythonu.',
-  'IntelliJ IDEA može da preimenuje simbol kroz ceo projekat, uz ažuriranje svih referenci.',
-  'WebStorm je JetBrains IDE za JavaScript i TypeScript razvoj.',
-  'Rider koristi ReSharper tehnologiju za pametnu analizu i refaktorisanje .NET koda.',
-  'DataGrip podržava više baza podataka iz jednog IDE-a, uključujući PostgreSQL i MySQL.',
-  'PhpStorm je JetBrains IDE posvećen PHP-u i njegovom ekosistemu.',
-  'RubyMine je JetBrains IDE za Ruby i Ruby on Rails.',
-];
-
-function watchTurnSeed(round: number, holderId: string, previousHolderId: string | null): number {
-  const key = `${round}:${holderId}:${previousHolderId ?? ''}`;
-  let hash = 0;
-  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-  return hash % WATCH_FACTS.length;
-}
-
 /** Trenutno pitanje (stiže samo holderu). */
 let question: QuestionDTO | null = null;
 /** Odgovor je poslat — dugmad su zaključana dok ne stigne rezultat ili novo pitanje. */
@@ -66,9 +48,7 @@ const me = (): PublicPlayer | undefined => S?.players.find((p) => p.id === myId)
 let scale = 1;
 function fit(): void {
   scale = Math.min(innerWidth / W, innerHeight / H);
-  const transform = `translate(-50%, -50%) scale(${scale})`;
-  $('stage').style.transform = transform;
-  $('mascot-overlay').style.transform = transform;
+  $('stage').style.transform = `translate(-50%, -50%) scale(${scale})`;
 }
 addEventListener('resize', fit);
 addEventListener('orientationchange', () => setTimeout(fit, 200));
@@ -78,7 +58,6 @@ $('rotate').addEventListener('click', () => $('rotate').classList.add('dismissed
 function show(name: string): void {
   document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === `screen-${name}`));
   $('stage').dataset.screen = name;
-  document.body.dataset.screen = name;
 }
 
 // ───────────────────────── Iscrtavanje ─────────────────────────
@@ -163,24 +142,6 @@ function renderLobby(): void {
 function renderWatch(): void {
   const holder = S?.players.find((p) => p.id === S?.holderId);
   $('holder-name').textContent = holder ? holder.name : S?.phase === 'exploded' ? 'Next round…' : 'Flying…';
-  const activeTurn = S?.phase === 'playing' && !!S.holderId && S.holderId !== myId;
-  const factBox = $('watch-fact');
-  const mascots = $('watch-mascots');
-  factBox.hidden = !activeTurn;
-  mascots.dataset.character = '';
-  if (activeTurn && S) {
-    const observers = S.players.filter((player) => player.alive && player.id !== S?.holderId).sort((a, b) => a.id.localeCompare(b.id));
-    const observerIndex = observers.findIndex((player) => player.id === myId);
-    if (observerIndex >= 0) {
-      const factIndex = (watchTurnSeed(S.round, S.holderId ?? '', S.previousHolderId) + observerIndex) % WATCH_FACTS.length;
-      const character = factIndex % 2 === 0 ? 'junie' : 'kodee';
-      $('watch-fact-name').textContent = character === 'junie' ? 'JUNIE SAYS' : 'KODEE SAYS';
-      $('watch-fact-text').textContent = WATCH_FACTS[factIndex]!;
-      mascots.dataset.character = character;
-    } else {
-      factBox.hidden = true;
-    }
-  }
   renderPlayerList($('alive-list'));
   show('watch');
 }
