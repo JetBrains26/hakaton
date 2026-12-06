@@ -3,15 +3,22 @@ html, body { height: 100%; overflow: hidden; background: #0f0f11; user-select: n
 
 #stage {
   position: fixed; left: 50%; top: 50%; width: 844px; height: 390px;
-  transform: translate(-50%, -50%); transform-origin: center;
+  transform: translate(-50%, -50%); transform-origin: center; isolation: isolate;
   background: var(--bg); overflow: hidden; z-index: 2;
+}
+#stage::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .42;
+  background:
+    radial-gradient(ellipse 58% 90% at 0% 118%, #ffe500 0%, #ff318c 47%, transparent 88%),
+    radial-gradient(ellipse 60% 96% at 100% 118%, #ffad19 0%, #ff318c 48%, transparent 88%),
+    radial-gradient(ellipse 72% 92% at 50% 130%, #6b57ff 0%, #b51ba9 48%, transparent 88%);
 }
 body.shaking #stage { animation: screen-shake .5s; }
 .glow { position: absolute; border-radius: 50%; pointer-events: none; }
 .glow.g1 { left: -180px; top: -220px; width: 540px; height: 540px; background: radial-gradient(closest-side, #6b57ff38, transparent); }
 .glow.g2 { left: 520px; top: 140px; width: 520px; height: 520px; background: radial-gradient(closest-side, #ff318c26, transparent); }
 
-.screen { position: absolute; inset: 0; display: none; }
+.screen { position: absolute; inset: 0; z-index: 1; display: none; }
 .screen.active { display: block; animation: enter .35s cubic-bezier(.2,.9,.3,1.2); }
 .abs { position: absolute; margin: 0; }
 .potato { position: absolute; }

@@ -1,6 +1,13 @@
 /* Laptop na štandu: veliki, čitljiv sa daljine. */
 html, body { min-height: 100%; background: var(--bg); }
-body { display: flex; flex-direction: column; min-height: 100vh; }
+body { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .42;
+  background:
+    radial-gradient(ellipse 58% 92% at 0% 112%, #ffe500 0%, #ff318c 47%, transparent 88%),
+    radial-gradient(ellipse 62% 98% at 100% 112%, #ffad19 0%, #ff318c 48%, transparent 88%),
+    radial-gradient(ellipse 72% 94% at 50% 120%, #6b57ff 0%, #b51ba9 48%, transparent 88%);
+}
 body.shaking .view { animation: screen-shake .5s; }
 
 .top { display: flex; align-items: center; gap: 18px; padding: 18px 32px; border-bottom: 1px solid var(--line); }
