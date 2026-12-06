@@ -76,26 +76,27 @@ body.shaking #stage { animation: screen-shake .5s; }
 .watch-label { left: 48px; top: 180px; }
 #holder-name { left: 48px; top: 198px; width: 190px; white-space: nowrap; }
 .watch-mascots { position: absolute; left: 254px; top: 112px; width: 168px; height: 190px; pointer-events: none; }
-.watch-mascots::before { content: ''; position: absolute; inset: 20px 10px 24px; border: 1px solid #ffffff0d; border-radius: 50%; background: radial-gradient(ellipse, #6b57ff20, transparent 70%); animation: mascot-aura 3.2s ease-in-out infinite alternate; }
+.watch-mascots::before { content: ''; position: absolute; inset: 20px 10px 24px; border: 1px solid #ffffff0d; border-radius: 50%; background: radial-gradient(ellipse, #41d65b18, #6b57ff12 52%, transparent 70%); animation: mascot-aura 3.2s ease-in-out infinite alternate; }
 .watch-mascot { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; animation: mascot-switch 9s ease-in-out infinite; }
 .mascot-kotlin { animation-delay: -4.5s; }
 .watch-mascot svg { width: 154px; height: 154px; overflow: visible; filter: drop-shadow(0 10px 14px #0008); }
 .mascot-figure { transform-box: fill-box; transform-origin: center; animation: mascot-float 2.8s ease-in-out infinite; }
-.mascot-wave { transform-box: fill-box; transform-origin: 15% 15%; animation: mascot-wave 2.2s ease-in-out infinite; }
-.mascot-kotlin .mascot-wave { animation-delay: -.55s; }
+.mascot-wave { transform-box: fill-box; transform-origin: 90% 18%; animation: mascot-wave 2.2s ease-in-out infinite; }
+.mascot-mark { transform-box: fill-box; transform-origin: center; animation: mascot-mark-float 3s ease-in-out infinite; }
 .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.6s infinite; }
 .mascot-star { transform-box: fill-box; transform-origin: center; animation: mascot-twinkle 1.8s ease-in-out infinite; }
 .mascot-caption { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--gray); font: 700 10px var(--mono); letter-spacing: .18em; }
 @keyframes mascot-switch { 0%,44% { opacity: 1; visibility: visible; transform: translateY(0) scale(1); } 49%,95% { opacity: 0; visibility: hidden; transform: translateY(-7px) scale(.94); } 100% { opacity: 1; visibility: visible; transform: translateY(0) scale(1); } }
 @keyframes mascot-float { 0%,100% { transform: translateY(1px) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
 @keyframes mascot-wave { 0%,100% { transform: rotate(0); } 25%,65% { transform: rotate(-15deg); } 45%,85% { transform: rotate(8deg); } }
+@keyframes mascot-mark-float { 0%,100% { transform: translateY(2px) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
 @keyframes mascot-blink { 0%,44%,48%,100% { transform: scaleY(1); } 46% { transform: scaleY(.1); } }
 @keyframes mascot-twinkle { 0%,100% { opacity: .45; transform: scale(.75) rotate(-12deg); } 50% { opacity: 1; transform: scale(1.2) rotate(12deg); } }
 @keyframes mascot-aura { to { opacity: .45; transform: scale(.92); } }
 @media (prefers-reduced-motion: reduce) {
   .watch-mascot { animation: none; opacity: 1; visibility: visible; }
   .mascot-kotlin { opacity: 0; visibility: hidden; }
-  .mascot-figure, .mascot-wave, .mascot-eyes, .mascot-star, .watch-mascots::before { animation: none; }
+  .mascot-figure, .mascot-wave, .mascot-mark, .mascot-eyes, .mascot-star, .watch-mascots::before { animation: none; }
 }
 
 /* ---------- 3. Pitanje ---------- */
