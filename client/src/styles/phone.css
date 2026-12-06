@@ -8,8 +8,8 @@ body {
 }
 
 #stage {
-  position: fixed; left: 0; top: 0; width: 844px; height: 390px;
-  transform-origin: top left;
+  position: fixed; left: 50%; top: 50%; width: 844px; height: 390px;
+  transform-origin: center;
   background: transparent; overflow: hidden;
 }
 body.shaking #stage { animation: screen-shake .5s; }
