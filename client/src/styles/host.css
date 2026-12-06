@@ -2,13 +2,13 @@
 html, body { min-height: 100%; background: var(--bg); }
 body { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; }
 body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .88;
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse 54% 62% at 52% 55%, #ffe500 0%, #ffd000 24%, #ff8b12 48%, #ed315f 70%, transparent 100%),
-    radial-gradient(ellipse 76% 74% at 103% 108%, #ffe500 0%, #ff9512 24%, #ff3b4b 46%, #dc218f 66%, transparent 100%),
-    radial-gradient(ellipse 74% 66% at 2% 106%, #a51ed1 0%, #d521a3 39%, #ed315f 66%, transparent 100%),
-    radial-gradient(ellipse 112% 94% at 113% -22%, #030305 0%, #050507 38%, #0d0811 55%, #291035 72%, transparent 94%),
-    linear-gradient(145deg, #050507 0%, #0b080e 48%, #1a0b20 100%);
+    radial-gradient(ellipse 92% 63% at 53% 118%, #ffe500 0%, #ffd21a 24%, #ff8a17 46%, #f33155 64%, #bd20b2 79%, transparent 100%),
+    radial-gradient(ellipse 100% 48% at 82% 61%, #d334ff 0%, #c01bdf 34%, #a317be 57%, transparent 82%),
+    radial-gradient(ellipse 112% 92% at 112% -12%, #030305 0%, #050507 41%, #0b0710 56%, #271034 72%, transparent 94%),
+    radial-gradient(ellipse 94% 54% at -10% 112%, #9d20d5 0%, #d221a1 48%, transparent 100%),
+    linear-gradient(145deg, #050507 0%, #0b080e 50%, #1a0b20 100%);
 }
 body.shaking .view { animation: screen-shake .5s; }
 
