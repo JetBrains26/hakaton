@@ -4,6 +4,7 @@ body { position: relative; isolation: isolate; display: flex; flex-direction: co
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
+    radial-gradient(ellipse 72% 80% at 0% 50%, #46e27620 0%, #46e27610 42%, transparent 100%),
     radial-gradient(ellipse 92% 63% at 53% 118%, #ffe500 0%, #ffd21a 24%, #ff8a17 46%, #f33155 64%, #bd20b2 79%, transparent 100%),
     radial-gradient(ellipse 100% 48% at 82% 61%, #d334ff 0%, #c01bdf 34%, #a317be 57%, transparent 82%),
     radial-gradient(ellipse 112% 92% at 112% -12%, #030305 0%, #050507 41%, #0b0710 56%, #271034 72%, transparent 94%),
