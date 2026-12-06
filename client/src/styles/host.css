@@ -38,6 +38,11 @@ code { color: var(--orange); }
 .lobby-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .join-qr-frame { margin-top: 16px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 12px 32px #0005; }
 #join-qr { display: block; width: 184px; height: 184px; }
+#view-lobby .lobby-left > .kicker {
+  padding: 8px 14px; border: 1px solid #ffffffb8; border-radius: 999px; color: #fff;
+  background: #170b22c9; -webkit-text-fill-color: #fff; text-shadow: 0 2px 8px #000;
+  box-shadow: 0 0 20px #ff318c55;
+}
 .qr-instruction, .qr-instruction ~ .sub { color: #21D789; }
 .qr-instruction { margin: 8px 0 0; }
 #qr-error { margin: 0; }
@@ -71,3 +76,7 @@ body[data-heat="2"] .arena .heat-glow, body[data-heat="3"] .arena .heat-glow { b
 #view-over { gap: 64px; }
 .winner { font: 800 64px/1.1 var(--mono); margin: 0 0 18px; }
 .code { font: 800 120px/1 var(--mono); letter-spacing: .1em; margin: 6px 0 12px; }
+#view-over .winner, #view-over .code {
+  color: #fff; background: none; -webkit-text-fill-color: #fff; -webkit-text-stroke: 1px #351943;
+  text-shadow: 0 3px 5px #16051f, 0 0 22px #000b;
+}
