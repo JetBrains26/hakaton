@@ -2,11 +2,11 @@
 html, body { min-height: 100%; background: var(--bg); }
 body { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; }
 body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .42;
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .88;
   background:
-    radial-gradient(ellipse 58% 92% at 0% 112%, #ffe500 0%, #ff318c 47%, transparent 88%),
-    radial-gradient(ellipse 62% 98% at 100% 112%, #ffad19 0%, #ff318c 48%, transparent 88%),
-    radial-gradient(ellipse 72% 94% at 50% 120%, #6b57ff 0%, #b51ba9 48%, transparent 88%);
+    radial-gradient(ellipse 72% 65% at -2% -3%, #050507 0 34%, #170a20 42%, #8521b6 52%, #d238ff 62%, transparent 70%),
+    radial-gradient(ellipse 68% 72% at 78% 108%, #ffe500 0 18%, #ff9512 39%, transparent 59%),
+    linear-gradient(166deg, #b526dc 0%, #e51b8d 30%, #ff3b43 57%, #ff9a17 79%, #ffe500 100%);
 }
 body.shaking .view { animation: screen-shake .5s; }
 
