@@ -29,7 +29,7 @@ code { color: var(--orange); }
 
 .btn { height: 52px; padding: 0 26px; border-radius: 14px; border: 0; font: 700 17px var(--sans); color: #fff; cursor: pointer; }
 .btn:disabled { opacity: .4; cursor: default; }
-.btn.fire { box-sizing: border-box; background: #21D789; border: 1px solid #ff0000; box-shadow: 0 10px 28px -10px #21D789aa; color: #102015; width: 100%; height: 64px; font-size: 20px; margin-top: 20px; }
+.btn.fire { box-sizing: border-box; background: linear-gradient(100deg, #21D789 0%, #C6FF3D 50%, #48E054 100%); border: 1px solid #21D789; box-shadow: 0 10px 28px -10px #21D789aa; color: #102015; width: 100%; height: 64px; font-size: 20px; margin-top: 20px; }
 .start-hint { margin: 10px 0 0; color: #9ce8bd; font: 500 13px var(--sans); text-align: center; }
 .btn.ghost { height: 38px; font-size: 14px; background: var(--card); border: 1px solid var(--line); }
 
