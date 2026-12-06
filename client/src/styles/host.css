@@ -4,9 +4,10 @@ body { position: relative; isolation: isolate; display: flex; flex-direction: co
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .88;
   background:
-    radial-gradient(ellipse 72% 65% at -2% -3%, #050507 0 34%, #170a20 42%, #8521b6 52%, #d238ff 62%, transparent 70%),
-    radial-gradient(ellipse 68% 72% at 78% 108%, #ffe500 0 18%, #ff9512 39%, transparent 59%),
-    linear-gradient(166deg, #b526dc 0%, #e51b8d 30%, #ff3b43 57%, #ff9a17 79%, #ffe500 100%);
+    radial-gradient(ellipse 76% 74% at 103% 108%, #ffe500 0%, #ff9512 24%, #ff3b4b 46%, #dc218f 66%, transparent 100%),
+    radial-gradient(ellipse 74% 66% at 2% 106%, #a51ed1 0%, #d521a3 39%, #ed315f 66%, transparent 100%),
+    radial-gradient(ellipse 112% 94% at -13% -22%, #030305 0%, #050507 38%, #0d0811 55%, #291035 72%, transparent 94%),
+    linear-gradient(145deg, #050507 0%, #0b080e 48%, #1a0b20 100%);
 }
 body.shaking .view { animation: screen-shake .5s; }
 
