@@ -82,7 +82,7 @@ body.shaking #stage { animation: screen-shake .5s; }
 .watch-mascot { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; opacity: 0; visibility: hidden; animation: mascot-switch 9s ease-in-out infinite; }
 .mascot-kotlin { animation-delay: -4.5s; }
 .watch-mascot img { display: block; max-width: none; object-fit: contain; }
-.mascot-junie img { width: 360px; height: auto; mix-blend-mode: screen; }
+.mascot-junie img { width: 360px; height: auto; mix-blend-mode: screen; filter: hue-rotate(235deg) saturate(1.1) drop-shadow(0 0 12px #46e27688); }
 .mascot-kotlin img { width: 148px; height: 148px; border-radius: 20px; }
 @keyframes mascot-switch { 0%,44% { opacity: 1; visibility: visible; } 50%,94% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
 @media (prefers-reduced-motion: reduce) {
